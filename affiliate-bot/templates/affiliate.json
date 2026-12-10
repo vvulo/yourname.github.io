@@ -1,0 +1,6 @@
+[
+  {"id": "a_problem", "text": "{target}向け。\n\n{name}の良いところ\n・{benefit1}\n・{benefit2}\n・{benefit3}\n\n詳細はこちら👇\n{url}"},
+  {"id": "a_check", "text": "{name}を選ぶ前のチェック\n\n✅ {benefit1}が必要か\n✅ {benefit2}が欲しいか\n✅ {benefit3}が助かるか\n\n2つ当てはまるなら候補に👇\n{url}"},
+  {"id": "a_short", "text": "{category}を見直すなら{name}。\n{benefit1}、{benefit2}。\n\n{target}は一度チェックしてみて👇\n{url}"},
+  {"id": "a_compare", "text": "{target}の悩み、道具で解決できることも多いです。\n\n例えば{name}なら\n→{benefit1}\n→{benefit2}\n\n価格・仕様はリンク先で確認を👇\n{url}"}
+]

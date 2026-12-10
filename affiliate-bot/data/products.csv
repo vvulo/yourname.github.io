@@ -1,0 +1,6 @@
+id,program_id,name,category,url,price_yen,target,benefit1,benefit2,benefit3
+p_monitor_arm,moshimo_amazon,（例）モニターアーム,デスク,REPLACE_ME,6000,机が狭い在宅ワーカー,机の奥行きが広く使える,目線の高さを調整できる,ケーブルがすっきりする
+p_usb_hub,moshimo_amazon,（例）USB-Cハブ,ガジェット,REPLACE_ME,4000,ノートPCで在宅ワークする人,ケーブル1本で周辺機器をつなげる,充電しながら使える,持ち運びもできる
+p_desk_light,moshimo_rakuten,（例）モニターライト,デスク,REPLACE_ME,5000,夜に作業する人,手元だけ明るくできる,画面に光が映り込みにくい,机のスペースを取らない
+p_keyboard,moshimo_amazon,（例）静音キーボード,ガジェット,REPLACE_ME,7000,オンライン会議が多い人,タイピング音が気になりにくい,長時間でも疲れにくい,複数台を切り替えられる
+p_robot_cleaner,moshimo_rakuten,（例）ロボット掃除機,時短家電,REPLACE_ME,30000,掃除の時間を減らしたい人,外出中に掃除が終わる,床の物を減らす習慣がつく,スマホで予約できる

@@ -1,0 +1,49 @@
+# アフィリエイト × X 自動運用システム 設定
+# 値を変えるだけで運用方針を調整できます。
+
+[account]
+# 発信ジャンル（data/ の中身と揃える）
+niche = "在宅ワーク・デスク環境・時短ガジェット"
+# まとめページ（プロフィールに貼るリンク）
+picks_url = "https://vvulo.github.io/yourname.github.io/picks/"
+picks_title = "在宅ワークを快適にするおすすめ機材まとめ"
+
+[schedule]
+timezone = "Asia/Tokyo"
+# 1日の投稿時刻（よく見られる通勤・昼・夕方・夜）
+slots = ["07:30", "12:15", "18:30", "21:30"]
+# アフィリエイト（リンク付き）投稿にする時刻。残りは価値提供投稿（リンクなし）
+affiliate_slots = ["21:30"]
+# 何日先までキューを作るか（短めにすると最新の成績が早く反映される）
+horizon_days = 3
+# 同じ商品を再投稿しない日数 / 同じネタを再投稿しない日数
+product_cooldown_days = 5
+topic_cooldown_days = 30
+# 予定時刻からこの時間以上遅れたら投稿せずスキップ（深夜の誤爆防止）
+max_delay_minutes = 180
+
+[mode]
+# "api"    : X API で自動投稿（GitHub Secrets に X のキーが必要）
+# "manual" : 投稿せず out/TODAY.md にワンタップ投稿リンクを書き出す
+post_mode = "manual"
+
+[compliance]
+# ステマ規制対応：アフィリエイト投稿の先頭に必ず付ける
+pr_prefix = "【PR】"
+# 価値提供投稿の最後に、この確率でまとめページへの誘導文を付ける（リンクは付けない）
+profile_cta_rate = 0.35
+profile_cta = "おすすめ機材はプロフのリンクにまとめてます"
+
+[budget]
+# X API 従量課金の月額上限（USD）。超えそうなら投稿しない
+monthly_usd_limit = 10.0
+# 単価（USD）。X の料金ページで最新値を確認して更新してください
+cost_post = 0.015
+cost_link_post = 0.20
+cost_read = 0.005
+
+[learning]
+# 投稿から何時間後に成績を1回だけ取得するか（読み取り課金を最小化）
+metrics_after_hours = 48
+# 探索の強さ（大きいほど新しいテンプレ・商品を試す）
+exploration = 0.6
