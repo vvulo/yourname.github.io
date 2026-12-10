@@ -12,6 +12,12 @@ from . import core
 from .xapi import XClient, has_credentials
 
 
+KIND_LABELS = {
+    "almanac": "🌙今日の暦", "tarot": "🔮タロット", "eve": "📌開運日の前日告知", "weekly": "🗓来週の開運日",
+    "monthly": "🗓来月の開運日", "topic": "💡豆知識", "affiliate": "🔗PR（アフィリエイト）",
+}
+
+
 def _due(queue, now):
     return [q for q in queue if q["status"] == "pending" and datetime.fromisoformat(q["scheduled_at"]) <= now]
 
@@ -65,7 +71,7 @@ def run_manual(cfg, queue, now) -> None:
         at = datetime.fromisoformat(item["scheduled_at"])
         if item["status"] != "pending" or at.date() > today + timedelta(days=1):
             continue
-        label = "🔗アフィリエイト" if item["kind"] == "affiliate" else "💡価値提供"
+        label = KIND_LABELS.get(item["kind"], item["kind"])
         lines += [
             f"## {at:%m/%d %H:%M}  {label}",
             "",

@@ -2,8 +2,8 @@ name: affiliate-bot
 
 on:
   schedule:
-    # 日本時間 07:30 / 12:15 / 18:30 / 21:30（UTC 表記）
-    - cron: "30 22 * * *"
+    # 日本時間 07:10 / 12:15 / 18:30 / 21:30（UTC 表記）。config.toml の [schedule.plan] と合わせる
+    - cron: "10 22 * * *"
     - cron: "15 3 * * *"
     - cron: "30 9 * * *"
     - cron: "30 12 * * *"

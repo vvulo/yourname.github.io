@@ -1,0 +1,5 @@
+[
+  {"id": "alm_memo", "text": "🌙{md}({wd})の開運メモ\n\n{lucky}{sekki}{moon}\nテーマ：{theme}\nおすすめ：{action}{next}"},
+  {"id": "alm_morning", "text": "おはようございます☀\n{md}({wd})の暦\n\n{lucky}{sekki}{moon}\n今日のテーマは「{theme}」\n→{action}{next}"},
+  {"id": "alm_short", "text": "{md}({wd})の暦\n\n{lucky}{sekki}{moon}\n\n今日は{theme}日。\n{action}のがおすすめ{next}"}
+]

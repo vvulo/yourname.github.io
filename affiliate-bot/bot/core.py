@@ -102,6 +102,11 @@ def fits(text: str) -> bool:
     return tweet_weight(text) <= MAX_WEIGHT
 
 
+def is_clean(text: str, cfg: dict) -> bool:
+    """景表法などで問題になりやすい断定表現が入っていないか。"""
+    return not any(w in text for w in cfg["compliance"].get("banned_words", []))
+
+
 class Budget:
     """X API 従量課金の月次見積もり。state/budget.json に記録。"""
 
