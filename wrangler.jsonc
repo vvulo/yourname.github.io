@@ -1,7 +1,7 @@
 {
   // Cloudflare Workers の設定。公開するのは _koyomi/（開運日カレンダーのページ）だけ。
   // name は Cloudflare 側のプロジェクト名と同じにする（違うとビルドが失敗する）。
-  "name": "tsuki-koyomi",
+  "name": "yourname-github-io",
   "compatibility_date": "2026-12-11",
   "assets": {
     "directory": "./_koyomi"
