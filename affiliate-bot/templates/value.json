@@ -2,5 +2,6 @@
   {"id": "v_list", "text": "【{category}の豆知識】{title}\n\n① {point1}\n② {point2}\n③ {point3}"},
   {"id": "v_question", "text": "{title}、知ってますか？\n\n✅ {point1}\n✅ {point2}\n✅ {point3}"},
   {"id": "v_short", "text": "{title}は、この3つだけ覚えておけばOK👇\n\n1. {point1}\n2. {point2}\n3. {point3}"},
-  {"id": "v_save", "text": "保存推奨📌 {title}\n\n・{point1}\n・{point2}\n・{point3}\n\nあとで見返す用にどうぞ"}
+  {"id": "v_count", "text": "{title}\n\n① {point1}\n② {point2}\n③ {point3}\n\n知っていたのはいくつありましたか？"},
+  {"id": "v_share", "text": "{title}のメモ📝\n\n・{point1}\n・{point2}\n・{point3}\n\n気になっている人がいたら教えてあげてください"}
 ]

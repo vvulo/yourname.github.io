@@ -1,4 +1,5 @@
 [
-  {"id": "wk_list", "text": "🗓来週の開運日（{start}〜{end}）\n\n{lines}\n\n保存して予定の参考に📌"},
-  {"id": "wk_short", "text": "来週の開運日まとめ✨\n\n{lines}\n\n予定を立てる時の参考にどうぞ"}
+  {"id": "wk_list", "text": "🗓来週の開運日（{start}〜{end}）\n\n{lines}\n\n予定を立てている人にも教えてあげてください"},
+  {"id": "wk_short", "text": "来週の開運日まとめ✨\n\n{lines}\n\n予定を立てる時の参考にどうぞ"},
+  {"id": "wk_ask", "text": "来週（{start}〜{end}）の開運日はこちら🗓\n\n{lines}\n\nどの日に何を始めますか？"}
 ]

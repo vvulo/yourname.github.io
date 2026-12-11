@@ -39,7 +39,7 @@ def main() -> None:
     for i, r in enumerate(rows, 1):
         flag = {"yes": "○ 使用中", "check": "要確認", "no": "× 不可"}.get(r["sns_x_allowed"], r["sns_x_allowed"])
         lines.append(
-            f"| {i} | {r['name']} | {r['asp']} | {r['payout_yen']}円 | {float(r['est_cvr']):.1%} "
+            f"| {i} | {r['name']} | {r['asp']} | {r['payout_yen']}円 | {float(r['est_cvr']):.2%} "
             f"| {float(r['approval_rate']):.0%} | {r['epc']:.1f} | {flag} |"
         )
     lines += ["", "※「要確認」は ASP の案件詳細で SNS(X) 掲載可なら programs.csv を yes に変更してください。"]

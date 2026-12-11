@@ -5,6 +5,8 @@
 niche = "占い・開運（暦の開運日／月の満ち欠け／タロット）"
 # まとめページ（X のプロフィールに貼るリンク）
 picks_url = "https://vvulo.github.io/yourname.github.io/picks/"
+# X のユーザー名（@なし）。決まったら入れると、まとめページに X へのリンクが出る（なりすまし対策）
+x_handle = ""
 picks_title = "開運日カレンダーとおすすめまとめ"
 picks_intro = "一粒万倍日・天赦日・寅の日・新月・満月など、これからの開運日を毎日自動で更新しています。"
 picks_note = "占いや暦は娯楽・参考としてお楽しみください。電話占いなどの有料相談は時間に応じて料金がかかるため、予算と時間を決めてからの利用をおすすめします。"
@@ -20,13 +22,27 @@ topic_cooldown_days = 30
 max_delay_minutes = 180
 
 # 投稿時刻（日本時間）と投稿タイプ。時刻を変えたら .github/workflows/affiliate-bot.yml の cron も合わせる
-#   almanac=今日の暦 / tarot=タロット1枚 / evening=開運日の告知・まとめ・豆知識
-#   affiliate=【PR】商品紹介（リンクあり） / topic=豆知識
+#   almanac=今日の暦 / tarot=タロット1枚（決めた曜日は3択） / evening=開運日の告知・まとめ・豆知識
+#   night=ふだんは豆知識。開運日の前夜などに限り【PR】商品紹介（リンクあり） / topic=豆知識
 [schedule.plan]
 "07:10" = "almanac"
 "12:15" = "tarot"
 "18:30" = "evening"
-"21:30" = "affiliate"
+"21:30" = "night"
+
+[content]
+# 3択タロット（昼にA・B・Cから選んでもらい、夜に答え合わせ）を出す曜日。0=月 … 6=日。空なら出さない
+pick_weekdays = [2, 5]
+# 手で投稿する間（post_mode="manual"）だけ、大きな開運日の朝の投稿にハッシュタグを1つ付ける
+# （X は自動投稿でトレンドの話題に乗ることを禁じているため、api モードでは付けない）
+lucky_hashtag = true
+
+[pr]
+# リンク付き【PR】は「大きな開運日・新月・満月の前夜」と「天赦日の当日夜」だけ。直近7日でこの件数まで
+max_per_week = 3
+# false: リンク付き投稿は API で送らず、out/TODAY.md から手で投稿する
+#   （URL入りの投稿は API だと1件0.20ドル。手で投稿すれば X の広告ラベルも付けられる）
+via_api = false
 
 [mode]
 # "api"    : X API で自動投稿（GitHub Secrets に X のキーが必要）
@@ -37,7 +53,7 @@ post_mode = "manual"
 # ステマ規制対応：アフィリエイト投稿の先頭に必ず付ける
 pr_prefix = "【PR】"
 # 豆知識・週間まとめの最後に、この確率でまとめページへの誘導文を付ける（リンクは付けない）
-profile_cta_rate = 0.35
+profile_cta_rate = 0.3
 profile_cta = "開運日カレンダーはプロフのリンクにあります"
 # これらの語を含む投稿は作らない（占い広告で問題になりやすい断定・保証表現）
 banned_words = ["必ず", "絶対", "100%", "１００％", "確実に", "当たる", "的中", "復縁でき", "叶います", "治る", "治り", "不幸になる", "今すぐ電話"]
@@ -48,7 +64,7 @@ monthly_usd_limit = 10.0
 # 単価（USD）。X の料金ページで最新値を確認して更新してください
 cost_post = 0.015
 cost_link_post = 0.20
-cost_read = 0.005
+cost_read = 0.001
 
 [learning]
 # 投稿から何時間後に成績を1回だけ取得するか（読み取り課金を最小化）

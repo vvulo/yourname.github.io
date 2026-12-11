@@ -1,7 +1,12 @@
 [
-  {"id": "a_feature", "when": "any", "text": "{target}へ。\n\n{name}の特徴\n・{benefit1}\n・{benefit2}\n・{benefit3}\n\n詳しくはリンク先で確認を👇\n{url}"},
-  {"id": "a_check", "when": "any", "text": "{name}が気になる人のチェックポイント\n\n✅ {benefit1}\n✅ {benefit2}\n✅ {benefit3}\n\n詳細はこちら👇\n{url}"},
-  {"id": "a_short", "when": "any", "text": "{name}。\n{benefit1}、{benefit2}。\n\n{target}は一度チェックしてみて👇\n{url}"},
-  {"id": "k_timing", "when": "kaiun", "text": "{lucky_when}{lucky_md}は{lucky_tags}。\n\n{name}を使い始めるなら良いタイミングとされています。\n・{benefit1}\n・{benefit2}\n\n詳細はこちら👇\n{url}"},
-  {"id": "k_prepare", "when": "kaiun", "text": "{lucky_when}は{lucky_tags}✨\n開運日に合わせて準備する人も多い日です。\n\n{name}\n✅ {benefit1}\n✅ {benefit2}\n✅ {benefit3}\n\n👇\n{url}"}
+  {"id": "k_timing", "when": "kaiun", "text": "{lucky_when}{lucky_md}は{lucky_tags}。\n\n{name}を使い始めるなら良いタイミングとされています。\n・{benefit1}\n・{benefit2}{caution}\n\n詳細はこちら👇\n{url}"},
+  {"id": "k_prepare", "when": "kaiun", "text": "{lucky_when}は{lucky_tags}✨\n開運日に合わせて準備する人も多い日です。\n\n{name}\n✅ {benefit1}\n✅ {benefit2}\n✅ {benefit3}{caution}\n\n👇\n{url}"},
+  {"id": "k_story", "when": "kaiun", "text": "{lucky_when}{lucky_md}は{lucky_tags}。\n{lucky_meaning}です。\n\n新しい物を使い始める日に選ぶ人が多いとされます。\n\n{target}へ\n{name}\n・{benefit1}{caution}\n\n{url}"},
+  {"id": "k_one", "when": "kaiun", "text": "{lucky_when}は{lucky_tags}。\n\n{target}へ、{name}。\n{benefit1}、{benefit2}。{caution}\n\n詳しくはリンク先で確認を👇\n{url}"},
+  {"id": "m_start", "when": "moon", "text": "{lucky_when}{lucky_md}は{lucky_tags}。\n{lucky_meaning}です。\n\n{target}へ、{name}。\n・{benefit1}\n・{benefit2}{caution}\n\n詳細はこちら👇\n{url}"},
+  {"id": "m_list", "when": "moon", "text": "{lucky_when}は{lucky_tags}🌙\n\n{name}\n✅ {benefit1}\n✅ {benefit2}\n✅ {benefit3}{caution}\n\n👇\n{url}"},
+  {"id": "a_feature", "when": "any", "text": "{lucky_when}{lucky_md}は{lucky_tags}。\n\n{target}へ。\n{name}の特徴\n・{benefit1}\n・{benefit2}\n・{benefit3}{caution}\n\n詳しくはリンク先で確認を👇\n{url}"},
+  {"id": "a_check", "when": "any", "text": "{lucky_when}は{lucky_tags}。{lucky_meaning}です。\n\n{name}が気になる人のチェックポイント\n✅ {benefit1}\n✅ {benefit2}{caution}\n\n詳細はこちら👇\n{url}"},
+  {"id": "a_short", "when": "any", "text": "{lucky_when}は{lucky_tags}。\n\n{name}。\n{benefit1}、{benefit2}。{caution}\n\n{target}は一度チェックしてみて👇\n{url}"},
+  {"id": "a_min", "when": "any", "fallback": true, "text": "{lucky_when}は{lucky_tags}。\n\n{name}\n・{benefit1}{caution}\n\n{url}"}
 ]

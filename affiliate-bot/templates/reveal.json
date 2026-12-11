@@ -1,0 +1,4 @@
+[
+  {"id": "rev_list", "text": "🔮お昼の3択、答え合わせ\n\nA🌙【{a_name}】\n{a_message}\n\nB⭐【{b_name}】\n{b_message}\n\nC🌿【{c_name}】\n{c_message}"},
+  {"id": "rev_ask", "text": "お昼の3択タロットの答えです🔮\n\nA【{a_name}】{a_message}\nB【{b_name}】{b_message}\nC【{c_name}】{c_message}\n\nどれを選びましたか？"}
+]
