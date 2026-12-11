@@ -152,7 +152,7 @@ X に10〜20件ほど投稿がたまってから申し込むと通りやすく�
 | | 1つ目：X アカウント | 2つ目：開運日カレンダーのページ |
 |---|---|---|
 | サイト名 | 月と暦の開運メモ | 月と暦の開運メモ 開運日カレンダー |
-| URL | `https://x.com/nk_unmei` | 「5.」で移した後の新しいアドレス（`https://tsuki-koyomi.pages.dev/` の予定） |
+| URL | `https://x.com/nk_unmei` | 「5.」で移した後の新しいアドレス（`https://tsuki-koyomi.◯◯.workers.dev/` の形） |
 | カテゴリ | 占い（無ければ「エンタメ」や「趣味」） | 同じ |
 | 月間アクセス数 | いちばん小さい選択肢 | 同じ |
 
@@ -186,49 +186,46 @@ X アカウントの登録は先に進めて大丈夫です。
 送ってもらえれば、`data/products.csv` と `data/programs.csv` への反映、紹介文の調整、テストまで Claude がやります。
 リンクが入ると、次の開運日の前夜から `TODAY.md` に【PR】が出ます。
 
-## 5. カレンダーページを移す（Cloudflare Pages）
+## 5. カレンダーページを移す（Cloudflare）
 
 GitHub の規約（原文を確認済み）では、GitHub Pages を「オンラインビジネスや、主に商取引を促すサイト」の運営に使うことは認められていません。
-そのため、商品リンクを載せるページは **Cloudflare Pages**（無料）に置きます。アドレスは `https://tsuki-koyomi.pages.dev/` の形になります。
+そのため、商品リンクを載せるページは **Cloudflare**（無料）に置きます。
+アドレスは `https://tsuki-koyomi.◯◯.workers.dev/` の形になります（◯◯ は Cloudflare アカウントのサブドメイン）。
 
 ### 比べた結果（2026年12月11日に各社の規約・公式ページの原文で確認）
 
 | 置き場所 | 商用利用 | 無料枠 | 判断 |
 |---|---|---|---|
-| **Cloudflare Pages** | 無料プランの規約に「個人・非商用に限る」という条項も、広告・アフィリエイトを禁じる条項も無い。「Developer Platform はコンテンツの置き場所として使える」と明記 | ページの表示は無料・無制限。更新は月500回まで（このシステムは月120回ほど） | **おすすめ** |
+| **Cloudflare（Workers／Pages）** | 無料プランの規約に「個人・非商用に限る」という条項も、広告・アフィリエイトを禁じる条項も無い。「Developer Platform はコンテンツの置き場所として使える」と明記 | ページ（静的ファイル）の表示は無料・無制限。更新の作業時間は合計で月3,000分まで（このシステムの更新は月120回ほど。HTML を置くだけなので1回は短時間の見込み） | **採用** |
 | Netlify | 規約に非商用限定の条項は無い | 月300クレジットで、公開1回につき15クレジット＝**月20回まで**。使い切ると月末までページが止まる | 毎日更新するこのページには足りない |
 | Vercel（無料の Hobby） | 規約に「個人または非商用の利用に限る」とある | — | 使えない |
 | Firebase Hosting・Render など | 公式ページを開けず、未確認 | — | 候補から外した |
 
+Cloudflare には Workers と Pages の2つの入口があり、規約は共通です。Cloudflare が新しいサイトには Workers を案内していて、
+管理画面の「Create application」も Workers の作成になるため、Workers に置いています。
+
 Cloudflare について知っておくこと（規約から）
 
-- 無料のサービスは、Cloudflare の判断で終了できることになっています。また `pages.dev` のアドレス名は、Cloudflare が変更することがあります（少なくとも1週間前に知らせるよう努める、とあります）
+- 無料のサービスは、Cloudflare の判断で終了できることになっています。また `workers.dev` のアドレス名は、Cloudflare が変更することがあります（少なくとも1週間前に知らせるよう努める、とあります）
 - 他の会社・団体・人の名前や、紛らわしい名前をアドレスに使うことは禁止です（`tsuki-koyomi` は一般的な言葉なので問題ありません）
 - 無料枠のサイトでクレジットカード情報を集めることは禁止です（このページは集めません）
-- アドレス名（プロジェクト名）は後から変えられません。変える時は作り直しになります
 
-### やること（スマホで10分ほど）
+### しくみ
 
-1. <https://dash.cloudflare.com/sign-up> でアカウントを作る（メールアドレスとパスワード。届いたメールで確認）
-2. 画面のメニューから **Workers & Pages** を開き、**Create application**（アプリケーションを作成）を押す
-3. 画面の下のほうにある Pages へ進むリンク（**Get started** または **Continue to Pages**）を押し、
-   **Import an existing Git repository**（既存の Git リポジトリをインポート）を選ぶ
-4. **GitHub** を選んでログインし、許可する。リポジトリを選ぶ画面では `yourname.github.io` だけを選べば足ります
-5. `yourname.github.io` を選んで **Begin setup**。次のとおりに入れる
+- リポジトリの `wrangler.jsonc` が Cloudflare 用の設定です。公開するのは `_koyomi/`（開運日カレンダーのページ）だけで、ほかのファイルは公開しません
+- `main` が更新されるたびに、Cloudflare が自動でページを更新します（1日4回の自動実行のあと）
+- Cloudflare 側のプロジェクト名（Worker の名前）と、`wrangler.jsonc` の `name` は同じ `tsuki-koyomi` にします。
+  名前がそのままアドレスになります
 
-   | 項目 | 入れる内容 |
-   |---|---|
-   | Project name（プロジェクト名） | `tsuki-koyomi` |
-   | Production branch（本番ブランチ） | `main` |
-   | Framework preset | None（なし） |
-   | Build command（ビルドコマンド） | **空欄のまま** |
-   | Build output directory（出力ディレクトリ） | `_koyomi` |
+### 設定の手順（済んだものも含む）
 
-6. **Save and Deploy** を押す。1分ほどで終わり、アドレスが表示されます
-7. 表示されたアドレスを開いて、開運日カレンダーが出れば成功。**そのアドレスを Claude に送ってください**
+1. Cloudflare の **Workers & Pages** → **Create application** → **From Git repository** → **Connect GitHub**
+2. GitHub で `yourname.github.io` へのアクセスを許可し、そのリポジトリを選んで作成する
+3. 作成されたプロジェクトを開き、**Settings**（設定）の名前の欄で、名前を `tsuki-koyomi` に変える
+4. アドレス `https://tsuki-koyomi.◯◯.workers.dev/` を開いて、開運日カレンダーが出れば成功。**そのアドレスを Claude に送ってください**
 
-- アドレスが `tsuki-koyomi-abc.pages.dev` のように違う形になった時は、その名前が先に使われています。
-  そのまま使うか、別の名前（`tsuki-koyomi-memo`、`kaiun-koyomi` など）で作り直すかを決めて、Claude に知らせてください
+- Cloudflare から「設定を追加する」という内容の自動のプルリクエストが届いても、マージしないでください
+  （リポジトリ全体を公開する設定になっています。必要な設定は `wrangler.jsonc` に入っています）
 - 画面の項目名は変わることがあります。見つからない時は、スクリーンショットを Claude に送ってください
 - 支払い方法の入力を求められたら、進めずに Claude に知らせてください（無料の範囲で足りる設計です）
 
@@ -238,13 +235,6 @@ Cloudflare について知っておくこと（規約から）
 - この入力シートのアドレスを書き換える
 
 その後にお願いすること：X のプロフィールの「ウェブサイト」を新しいアドレスに替える。ASP へのページの登録（上の「3.」）も、新しいアドレスで行います。
-
-### やっておくと安心（任意）
-
-Cloudflare のプロジェクトの **Settings → Build** で
-
-- **Build watch paths** の Include paths を `_koyomi/*` にする（ページが変わった時だけ更新が走り、月500回の枠を使いません）
-- **Branch control** の Preview branch を **None** にする（作業用のブランチでは更新を走らせない）
 
 ## 6. 最初の山
 
