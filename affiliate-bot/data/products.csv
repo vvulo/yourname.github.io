@@ -1,7 +1,7 @@
-id,program_id,name,category,url,price_yen,target,benefit1,benefit2,benefit3,trigger
-p_denwa_a,denwa_uranai,（例）電話占いサービスA,占いサービス,REPLACE_ME,0,ひとりで考えすぎてしまう人,自宅から相談できる,占い師のプロフィールを見て選べる,相談内容は自分で決められる,
-p_chat_a,chat_uranai,（例）チャット占いサービスB,占いサービス,REPLACE_ME,0,電話は緊張するという人,文字でやり取りできる,すきま時間に相談できる,やり取りを後から読み返せる,
-p_wallet_a,moshimo_rakuten,（例）本革の長財布,開運グッズ,REPLACE_ME,12000,財布の替え時を探している人,お札を折らずに入れられる,カードを整理しやすい,長く使える本革,kaiun
-p_wallet_b,moshimo_rakuten,（例）コンパクト財布,開運グッズ,REPLACE_ME,9000,小さいバッグ派の人,小さくてもお札が入る,中身が見やすく整理しやすい,キャッシュレス派にも合うサイズ,kaiun
-p_tarot_deck,moshimo_amazon,（例）タロットカード入門セット,タロット,REPLACE_ME,2500,タロットを始めてみたい人,解説書つきで始めやすい,大アルカナから練習できる,1枚引きを毎日の習慣にできる,
-p_techo,moshimo_amazon,（例）開運日入りの手帳,開運グッズ,REPLACE_ME,1800,吉日を予定に取り入れたい人,開運日がひと目でわかる,予定と一緒に管理できる,月の満ち欠けも確認できる,
+id,program_id,name,category,url,url_page,price_yen,target,benefit1,benefit2,benefit3,trigger,caution
+p_denwa_a,vernis_direct,（例）電話占いサービスA,占いサービス,REPLACE_ME,,0,ひとりで考えすぎてしまう人,自宅から相談できる,占い師のプロフィールを見て選べる,相談内容は自分で決められる,,鑑定は分単位の有料です。予算と時間を決めてから
+p_denwa_b,afb_kizuna,（例）電話占いサービスB,占いサービス,REPLACE_ME,,0,節目に気持ちを整理したい人,会員登録は無料,話したいことを自分のペースで話せる,合わなければ途中で終えられる,,鑑定は分単位の有料です。予算と時間を決めてから
+p_wallet_a,rakuten,（例）本革の長財布,開運グッズ,REPLACE_ME,,12000,財布の替え時を探している人,お札を折らずに入れられる,カードを整理しやすい,長く使える本革,kaiun,
+p_wallet_b,rakuten,（例）コンパクト財布,開運グッズ,REPLACE_ME,,9000,小さいバッグ派の人,小さくてもお札が入る,中身が見やすく整理しやすい,キャッシュレス派にも合うサイズ,kaiun,
+p_tarot_deck,amazon,（例）タロットカード入門セット,タロット,REPLACE_ME,,2500,タロットを始めてみたい人,解説書つきで始めやすい,大アルカナから練習できる,1枚引きを毎日の習慣にできる,moon,
+p_techo,amazon,（例）開運日入りの手帳,開運グッズ,REPLACE_ME,,1800,吉日を予定に取り入れたい人,開運日がひと目でわかる,予定と一緒に管理できる,月の満ち欠けも確認できる,,

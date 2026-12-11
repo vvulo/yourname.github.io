@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 from . import core
-from .xapi import XClient, has_credentials
+from .xapi import XAuthError, XClient, has_credentials
 
 
 def engagement_score(m: dict) -> float:
@@ -38,9 +38,18 @@ def apply_metrics(stats: dict, item: dict, m: dict) -> None:
 def run(cfg=None, client=None) -> None:
     cfg = cfg or core.load_config()
     if not (client or has_credentials()):
-        print("X API キー未設定のため成績取得をスキップ")
+        print("X と連携していないため成績取得をスキップ")
         return
-    client = client or XClient()
+    try:
+        client = client or XClient()
+        _collect(cfg, client)
+    except XAuthError as e:
+        print(f"X との連携が切れているため成績取得を中止: {e}")
+    except Exception as e:  # 成績が取れなくても、ページやレポートの更新は続ける
+        print(f"成績を取得できませんでした（次回また試します）: {e}")
+
+
+def _collect(cfg, client) -> None:
     now = core.now(cfg)
     queue = core.load_queue()
     stats = core.load_stats()

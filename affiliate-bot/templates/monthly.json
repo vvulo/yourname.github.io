@@ -1,4 +1,5 @@
 [
-  {"id": "mo_cal", "text": "🗓{month}月の開運日カレンダー\n\n{lines}\n\n保存推奨📌"},
-  {"id": "mo_plan", "text": "明日から{month}月。開運日はこちら✨\n\n{lines}\n\n予定を立てる参考にどうぞ"}
+  {"id": "mo_cal", "text": "🗓{month}月の開運日カレンダー\n\n{lines}\n\n予定を立てている人に送ってあげてください"},
+  {"id": "mo_plan", "text": "明日から{month}月。開運日はこちら✨\n\n{lines}\n\n予定を立てる参考にどうぞ"},
+  {"id": "mo_ask", "text": "{month}月の開運日です🗓\n\n{lines}\n\n{month}月に始めたいことはありますか？"}
 ]

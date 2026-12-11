@@ -1,5 +1,6 @@
 [
-  {"id": "tar_one", "text": "🔮今日のタロット1枚\n\n【{name}】\nキーワード：{keywords}\n\n{message}\n\n午後のヒントにどうぞ"},
-  {"id": "tar_msg", "text": "今日のカードは「{name}」🃏\n\n{message}\n\n（{keywords}）\n\n#タロット"},
-  {"id": "tar_ask", "text": "お昼のタロット1枚引き🔮\n\n出たカードは【{name}】\n{keywords}\n\n{message}\n\n今日のあなたに当てはまりそうですか？"}
+  {"id": "tar_one", "text": "🔮今日のタロット1枚\n\n【{name}】\nキーワード：{keywords}\n\n{message}\n\n今のあなたに重なるところはありますか？"},
+  {"id": "tar_msg", "text": "今日のカードは「{name}」🃏\n\n{message}\n\n（{keywords}）\n\n今日のどんな場面に重なりそうですか？"},
+  {"id": "tar_ask", "text": "お昼のタロット1枚引き🔮\n\n出たカードは【{name}】\n{keywords}\n\n{message}\n\n今日のあなたに当てはまりそうですか？"},
+  {"id": "tar_reply", "text": "🔮お昼の1枚\n\n【{name}】{keywords}\n\n{message}\n\nピンと来た人は、ひとことリプで教えてください"}
 ]

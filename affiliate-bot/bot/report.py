@@ -35,6 +35,21 @@ def main() -> None:
     lines += ["", "## 商品別クリック", "", "| 商品 | 投稿回数 | クリック |", "|---|---|---|"]
     for pid, s in sorted(stats.get("products", {}).items(), key=lambda kv: kv[1]["clicks"], reverse=True):
         lines.append(f"| {pid} | {s['n']} | {s['clicks']} |")
+    by_source: dict[str, list[float]] = {}
+    for r in earnings:
+        row = by_source.setdefault((r.get("source") or "").strip() or "（未記入）", [0.0, 0.0])
+        for i, key in enumerate(("clicks", "yen")):
+            try:
+                row[i] += float(r.get(key) or 0)
+            except ValueError:
+                pass
+    if by_source:
+        lines += ["", "## 入口別のクリックと報酬（data/earnings.csv）", "", "| 入口 | クリック | 報酬(円) |", "|---|---|---|"]
+        lines += [f"| {k} | {v[0]:,.0f} | {v[1]:,.0f} |" for k, v in sorted(by_source.items())]
+    pr_recent = [q for q in queue if q["kind"] == "affiliate" and q["status"] in ("posted", "manual", "pending")][-8:]
+    if pr_recent:
+        lines += ["", "## 最近のリンク付きPR（開運日ごとの成果を見る単位）", ""]
+        lines += [f"- {q['scheduled_at'][:10]} `{q['ref_id']}` {q['text'].splitlines()[0]}" for q in pr_recent]
     lines += ["", "## 反応が良かった投稿 TOP5", ""]
     for q in sorted([q for q in posted if "score" in q], key=lambda q: q["score"], reverse=True)[:5]:
         first_line = q["text"].splitlines()[0]

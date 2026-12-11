@@ -1,0 +1,51 @@
+name: X連携
+
+# X のアカウントと一度だけつなぐ（自動投稿の準備）。Actions のこの画面から Run workflow で実行する。
+# 先に Settings → Secrets and variables → Actions に X_CLIENT_ID と X_CLIENT_SECRET を登録しておく。
+# 実行すると Issue が1件でき、そこのリンクから X で「許可」を押すと完了（10分以内）。
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: affiliate-bot
+  cancel-in-progress: false
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: affiliate-bot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # X の許可コードは30秒で切れるので、このジョブが直接受け取れるよう一時的な受け口を開く。
+      # そのための道具（Cloudflare 公式の cloudflared）を、版と中身（SHA-256）を固定して取得する
+      - name: Get tunnel tool
+        env:
+          CLOUDFLARED_VERSION: "2026.12.0"
+          CLOUDFLARED_SHA256: "55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef"
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/cloudflared" \
+            "https://github.com/cloudflare/cloudflared/releases/download/$CLOUDFLARED_VERSION/cloudflared-linux-amd64"
+          echo "$CLOUDFLARED_SHA256  $RUNNER_TEMP/cloudflared" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/cloudflared"
+          echo "CLOUDFLARED=$RUNNER_TEMP/cloudflared" >> "$GITHUB_ENV"
+      - name: Connect
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUNBUFFERED: "1"
+        run: python -m bot.xauth connect
+      - name: Save X token
+        if: always()
+        run: |
+          bash tools/save_state.sh "bot: connect X account" state/x_token.json

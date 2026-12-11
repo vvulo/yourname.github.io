@@ -1,0 +1,9 @@
+{
+  "name": "monthly-image",
+  "private": true,
+  "description": "今月の開運日一覧の画像を作る（フォント：しっぽり明朝）",
+  "dependencies": {
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "playwright": "*"
+  }
+}

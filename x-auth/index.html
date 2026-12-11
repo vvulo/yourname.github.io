@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>X連携</title>
+</head>
+<body style="font-family:sans-serif;max-width:32em;margin:3em auto;padding:0 1.2em;line-height:1.8">
+<h1 style="font-size:1.3em">X連携</h1>
+<p id="msg">処理しています…</p>
+<script>
+// X の許可画面から戻ってきた時に通るページ。
+// 許可コードを、連携ワークフローが開いている一時的な受け口（*.trycloudflare.com）へそのまま渡す。
+// コードは30秒で失効し、Client Secret が無いと使えないので、このページ自体は何も保存しない。
+(function () {
+  var p = new URLSearchParams(location.search);
+  var state = p.get('state') || '';
+  var m = /^[A-Za-z0-9_-]{16,64}\.([a-z0-9-]{3,80})$/.exec(state);
+  if (!m) {
+    document.getElementById('msg').textContent =
+      'このページは、X連携の途中で自動的に通るページです。連携は GitHub の Actions「X連携」から始めてください。';
+    return;
+  }
+  var q = new URLSearchParams();
+  q.set('state', state);
+  ['code', 'error'].forEach(function (k) { if (p.get(k)) q.set(k, p.get(k)); });
+  location.replace('https://' + m[1] + '.trycloudflare.com/cb?' + q.toString());
+})();
+</script>
+</body>
+</html>

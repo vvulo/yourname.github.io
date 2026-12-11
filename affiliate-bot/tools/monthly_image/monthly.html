@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/shippori-mincho/japanese-700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/shippori-mincho/japanese-500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/shippori-mincho/latin-700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/shippori-mincho/latin-500.css">
+<style>html,body{margin:0;background:#15102e}#c{width:1200px;height:675px;display:block}
+text{font-family:"Shippori Mincho",serif}</style></head><body>
+<svg id="c" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// 「今月の開運日一覧」1200×675。render.js が window.draw(月のデータ) を呼ぶ
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function sparkle(x, y, s, o) {
+  return `<path transform="translate(${x},${y}) scale(${s})" opacity="${o}" fill="#f6dc9a" d="M0,-10 C1.2,-2.5 2.5,-1.2 10,0 C2.5,1.2 1.2,2.5 0,10 C-1.2,2.5 -2.5,1.2 -10,0 C-2.5,-1.2 -1.2,-2.5 0,-10Z"/>`;
+}
+const CREAM = '#f7efd9', GOLD = '#e8c26a';
+function days(list, mark = true) {
+  // 日付は大きく、曜日は小さく。不成就日と重なる開運日は薄くして ※ を付ける（新月・満月には付けない）
+  return list.map((d, i) => {
+    const dim = mark && d.fujoju, o = dim ? ' opacity=".5"' : '';
+    return `<tspan${i ? ' dx="26"' : ''} font-size="46" font-weight="700"${o}>${d.day}</tspan>`
+      + `<tspan dx="3" font-size="24" font-weight="500"${o}>${d.wd}${dim ? '※' : ''}</tspan>`;
+  }).join('');
+}
+window.draw = function (m) {
+  const r = rng(m.year * 12 + m.month);
+  let s = `<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120d28"/><stop offset=".55" stop-color="#2a1f5c"/><stop offset="1" stop-color="#4a3690"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab8"/><stop offset=".5" stop-color="#e8c26a"/><stop offset="1" stop-color="#c8922f"/></linearGradient>
+  <mask id="cres"><rect x="-60" y="-60" width="120" height="120" fill="#fff"/><circle cx="13" cy="-9" r="27" fill="#000"/></mask>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>`;
+  for (let i = 0; i < 110; i++) s += `<circle cx="${r() * 1200}" cy="${r() * 675}" r="${0.5 + r() * 1.2}" fill="#fff" opacity="${0.12 + r() * 0.4}"/>`;
+  s += sparkle(1110, 70, 1.7, .9) + sparkle(1050, 128, .9, .7) + sparkle(70, 610, 1, .6);
+  s += `<g transform="translate(86,96)"><circle r="33" fill="url(#gold)" mask="url(#cres)"/></g>`;
+  s += `<text x="140" y="80" font-size="30" font-weight="500" fill="${GOLD}" letter-spacing="2">${m.year}年</text>`;
+  s += `<text x="136" y="146" font-size="70" font-weight="700" fill="${CREAM}" letter-spacing="4">${m.month}月の開運日</text>`;
+
+  const rows = m.rows.filter(x => x.days.length).map(x => [x.name, days(x.days)]);
+  const moon = [];
+  if (m.new_moon.length) moon.push(`<tspan font-size="30" font-weight="500" fill="${GOLD}">新月</tspan><tspan dx="12">${days(m.new_moon, false)}</tspan>`);
+  if (m.full_moon.length) moon.push(`<tspan${moon.length ? ' dx="44"' : ''} font-size="30" font-weight="500" fill="${GOLD}">満月</tspan><tspan dx="12">${days(m.full_moon, false)}</tspan>`);
+  if (moon.length) rows.push(['新月・満月', moon.join('')]);
+
+  let y = 196;
+  const best = m.best[0];
+  if (best) {
+    s += `<rect x="60" y="${y}" width="1080" height="76" rx="14" fill="#1b1440" fill-opacity=".55" stroke="${GOLD}" stroke-width="1.5"/>`;
+    s += `<text x="88" y="${y + 50}" font-size="27" font-weight="500" fill="${GOLD}" letter-spacing="1">いちばんの吉日</text>`;
+    s += `<text x="310" y="${y + 53}" fill="${CREAM}"><tspan font-size="44" font-weight="700">${best.day}</tspan><tspan dx="3" font-size="24" font-weight="500">日(${best.wd})</tspan>`
+      + `<tspan dx="26" font-size="35" font-weight="700" fill="url(#gold)">${best.tags.join('＋')}</tspan></text>`;
+    y += 76;
+  }
+  const bottom = 610, step = Math.min(92, (bottom - y - 20) / rows.length);
+  y += (bottom - y - step * rows.length) / 2 + step * 0.68;
+  for (const [name, body] of rows) {
+    s += `<text x="88" y="${y}" font-size="32" font-weight="500" fill="${GOLD}" letter-spacing="1">${name}</text>`;
+    s += `<text x="310" y="${y + 3}" fill="${CREAM}">${body}</text>`;
+    s += `<line x1="88" y1="${y + 20}" x2="1112" y2="${y + 20}" stroke="${GOLD}" stroke-width="1" opacity=".18"/>`;
+    y += step;
+  }
+  const hasFujoju = [...m.rows.flatMap(x => x.days)].some(d => d.fujoju);
+  s += `<text x="88" y="648" font-size="21" font-weight="500" fill="${CREAM}" opacity=".75">${hasFujoju ? '※は不成就日と重なる日　／　' : ''}暦は天体の位置から計算しています</text>`;
+  s += `<text x="1112" y="648" text-anchor="end" font-size="23" font-weight="500" fill="${GOLD}" letter-spacing="2">月と暦の開運メモ</text>`;
+  document.getElementById('c').innerHTML = s;
+};
+</script></body></html>
