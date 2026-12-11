@@ -11,7 +11,9 @@ on:
 
 permissions:
   contents: write
+  issues: write   # 連携切れ・投稿失敗の連絡（Issue）に使う
 
+# 「X連携」と同時に動かさない（どちらも state を書き換えるため）
 concurrency:
   group: affiliate-bot
   cancel-in-progress: false
@@ -19,6 +21,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: affiliate-bot
@@ -29,17 +32,34 @@ jobs:
           python-version: "3.12"
       - name: Test
         run: python -m unittest discover -s tests
+      # X の更新用トークンは使うたびに新しいものに替わる。投稿より先に更新し、すぐ保存しておく
+      - name: Refresh X token
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+        run: python -m bot.xauth ensure
+      - name: Save X token
+        run: |
+          bash tools/save_state.sh "bot: refresh X token" state/x_token.json
       - name: Run bot
         env:
+          # 新しく作った X アプリ（OAuth 2.0）
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          # 以前からある X アプリ（OAuth 1.0a）を使う場合だけ
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
         run: python -m bot.run rank queue post learn site report
+      - name: Notify
+        if: always()
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m bot.xauth notify
       - name: Save state
+        if: always()
         run: |
-          git config user.name "affiliate-bot"
-          git config user.email "affiliate-bot@users.noreply.github.com"
-          git add state out ../picks
-          git diff --cached --quiet || git commit -m "bot: update queue/state"
-          git push
+          bash tools/save_state.sh "bot: update queue/state" state out ../picks

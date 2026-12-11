@@ -9,8 +9,8 @@ from __future__ import annotations
 import urllib.parse
 from datetime import datetime, timedelta
 
-from . import content, core
-from .xapi import XClient, has_credentials
+from . import content, core, xapi
+from .xapi import XAuthError, XClient
 
 
 KIND_LABELS = {
@@ -31,18 +31,37 @@ def _due(queue, now):
     return [q for q in queue if q["status"] == "pending" and datetime.fromisoformat(q["scheduled_at"]) <= now]
 
 
-def _by_hand(cfg, item) -> bool:
-    """API モードでも手で投稿するもの（リンク付き）。"""
-    return item["has_link"] and not cfg.get("pr", {}).get("via_api", False)
+def _by_hand(cfg, item, since=None, by_id=None) -> bool:
+    """API モードでも手で投稿するもの。リンク付きと、X と連携する前に予定時刻が来ていた分
+    （連携前は手で投稿する一覧に出していたので、自動で送ると二重になりかねない）。
+    手で投稿した3択の答え合わせも、同じく手で投稿する。"""
+    if item["has_link"] and not cfg.get("pr", {}).get("via_api", False):
+        return True
+    if since and datetime.fromisoformat(item["scheduled_at"]).timestamp() < since:
+        return True
+    pick = (by_id or {}).get(item.get("pick_id")) if item["kind"] == "reveal" else None
+    return bool(pick) and pick["status"] == "pending" and _by_hand(cfg, pick, since)
+
+
+def _api_text(item) -> str:
+    """自動で送る文面。手で投稿していた間に作られた分にハッシュタグが残っていたら外す
+    （自動投稿でトレンドの話題に乗るのは X が禁止している）。"""
+    lines = item["text"].rstrip().split("\n")
+    if item["kind"] == "almanac" and lines[-1].startswith("#"):
+        return "\n".join(lines[:-1]).rstrip()
+    return item["text"]
 
 
 def run_api(cfg, queue, now, client=None) -> int:
+    """連携が切れていたら XAuthError を出す（呼び出し側で manual に切り替える）。"""
     budget = core.Budget(cfg)
     max_delay = timedelta(minutes=cfg["schedule"]["max_delay_minutes"])
     by_id = {q["id"]: q for q in queue}
     posted = 0
+    ready = False
+    since = xapi.linked_since()
     for item in _due(queue, now):
-        if _by_hand(cfg, item):
+        if _by_hand(cfg, item, since, by_id):
             continue  # pending のまま TODAY.md に出す
         if core.PLACEHOLDER in item["text"]:
             item.update(status="skipped", reason="placeholder")
@@ -58,15 +77,27 @@ def run_api(cfg, queue, now, client=None) -> int:
             item.update(status="skipped", reason="budget")
             print(f"予算上限のためスキップ: {item['id']}")
             continue
-        client = client or XClient()
+        if not ready:  # 認証でつまずいた時は投稿の失敗にせず、pending のまま残す
+            try:
+                client = client or XClient()
+                client.ensure_fresh()
+            except XAuthError:
+                raise
+            except Exception as e:
+                print(f"X に接続できないため、今回は見送ります: {e}")
+                break
+            ready = True
+        text = _api_text(item)
         try:
-            tweet_id = client.post(item["text"])
+            tweet_id = client.post(text)
+        except XAuthError:
+            raise
         except Exception as e:  # 失敗は再試行しない（二重投稿防止）
             item.update(status="failed", reason=str(e)[:300])
             print(f"投稿失敗: {item['id']}: {e}")
             continue
         budget.add(cost)
-        item.update(status="posted", tweet_id=tweet_id, posted_at=now.isoformat())
+        item.update(status="posted", text=text, tweet_id=tweet_id, posted_at=now.isoformat())
         posted += 1
         print(f"投稿: {item['id']} ({item['kind']}) -> {tweet_id}")
     return posted
@@ -102,12 +133,31 @@ def run_manual(cfg, queue, now, links_only: bool = False) -> None:
         + ("（リンクなしの投稿は自動で送られます。ここにあるのは手で投稿する分だけです）" if links_only else ""),
         "",
     ]
+    since = xapi.linked_since() if links_only else None
+    by_id = {q["id"]: q for q in queue}
+    if cfg["mode"]["post_mode"] == "api" and not links_only:
+        status = xapi.connection_status()
+        if status == "reconnect":
+            lines += ["> ⚠️ X との連携が切れているため、自動投稿が止まっています。"
+                      "GitHub の Actions →「X連携」→ Run workflow でつなぎ直してください。"
+                      "それまでは下のリンクから手で投稿できます。", ""]
+        elif status == "unlinked":
+            lines += ["> ℹ️ X のキーは登録済みです。GitHub の Actions →「X連携」→ Run workflow を実行すると、"
+                      "リンクなしの投稿が自動になります。", ""]
     shown = 0
+    for item in queue if links_only else []:  # 自動で送れなかった分は、理由を添えて手で投稿できるようにする
+        at = datetime.fromisoformat(item["scheduled_at"])
+        if item["status"] == "failed" and at.date() == today:
+            label = KIND_LABELS.get(item["kind"], item["kind"])
+            reason = item.get("reason", "")[:160].replace("`", "'")
+            lines += _entry(f"{at:%m/%d %H:%M}  {label}（自動投稿に失敗）", item["text"],
+                            [f"X が受け付けませんでした：`{reason}`", "まだ間に合えば、下のリンクから手で投稿できます。"])
+            shown += 1
     for item in queue:
         at = datetime.fromisoformat(item["scheduled_at"])
         if item["status"] != "pending" or at.date() > today + timedelta(days=1):
             continue
-        if links_only and not _by_hand(cfg, item):
+        if links_only and not _by_hand(cfg, item, since, by_id):
             continue
         notes = [HINTS[item["kind"]]] if item["kind"] in HINTS else []
         if item["kind"] == "almanac" and not any(t in item["text"].splitlines()[0] for t in ("天赦日", "一粒万倍日")):
@@ -143,14 +193,16 @@ def main() -> None:
     cfg = core.load_config()
     now = core.now(cfg)
     queue = core.load_queue()
-    mode = cfg["mode"]["post_mode"]
-    if mode == "api" and has_credentials():
-        run_api(cfg, queue, now)
-        run_manual(cfg, queue, now, links_only=True)
-    else:
-        if mode == "api":
-            print("X API のキーが未設定のため manual モードで動作します")
-        run_manual(cfg, queue, now)
+    mode = xapi.effective_mode(cfg)
+    if mode == "api":
+        try:
+            run_api(cfg, queue, now)
+        except XAuthError as e:
+            print(f"X との連携が切れています。手で投稿する一覧に切り替えます: {e}")
+            mode = "manual"
+    elif cfg["mode"]["post_mode"] == "api":
+        print(f"X と連携できていないため manual モードで動作します（状態: {xapi.connection_status()}）")
+    run_manual(cfg, queue, now, links_only=(mode == "api"))
     core.save_queue(queue)
 
 

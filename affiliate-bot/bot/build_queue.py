@@ -16,7 +16,7 @@ import math
 import random
 from datetime import datetime, timedelta
 
-from . import content, core
+from . import content, core, xapi
 from .rank_programs import usable_epc_map
 
 PRIOR_N = 2
@@ -126,7 +126,7 @@ def make_almanac(ctx: dict) -> dict | None:
     cfg = ctx["cfg"]
     d = ctx["at"].date()
     # ハッシュタグは手で投稿する間だけ（自動投稿でトレンドの話題に乗るのは X が禁止している）
-    hashtag = cfg["mode"]["post_mode"] == "manual" and cfg.get("content", {}).get("lucky_hashtag", False)
+    hashtag = xapi.effective_mode(cfg) == "manual" and cfg.get("content", {}).get("lucky_hashtag", False)
     return _item("almanac", d.isoformat(), _render(
         ctx, core.load_templates("almanac"),
         lambda t: content.almanac_text(d, t["text"], t.get("title", ""), hashtag)))

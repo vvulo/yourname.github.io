@@ -6,7 +6,7 @@ niche = "占い・開運（暦の開運日／月の満ち欠け／タロット�
 # まとめページ（X のプロフィールに貼るリンク）
 picks_url = "https://vvulo.github.io/yourname.github.io/picks/"
 # X のユーザー名（@なし）。決まったら入れると、まとめページに X へのリンクが出る（なりすまし対策）
-x_handle = ""
+x_handle = "nk_jimu_ai"
 picks_title = "開運日カレンダーとおすすめまとめ"
 picks_intro = "一粒万倍日・天赦日・寅の日・新月・満月など、これからの開運日を毎日自動で更新しています。"
 picks_note = "占いや暦は娯楽・参考としてお楽しみください。電話占いなどの有料相談は時間に応じて料金がかかるため、予算と時間を決めてからの利用をおすすめします。"
@@ -33,8 +33,8 @@ max_delay_minutes = 180
 [content]
 # 3択タロット（昼にA・B・Cから選んでもらい、夜に答え合わせ）を出す曜日。0=月 … 6=日。空なら出さない
 pick_weekdays = [2, 5]
-# 手で投稿する間（post_mode="manual"）だけ、大きな開運日の朝の投稿にハッシュタグを1つ付ける
-# （X は自動投稿でトレンドの話題に乗ることを禁じているため、api モードでは付けない）
+# 手で投稿する間だけ、大きな開運日の朝の投稿にハッシュタグを1つ付ける
+# （X は自動投稿でトレンドの話題に乗ることを禁じているため、自動投稿になったら付けない）
 lucky_hashtag = true
 
 [pr]
@@ -45,9 +45,13 @@ max_per_week = 3
 via_api = false
 
 [mode]
-# "api"    : X API で自動投稿（GitHub Secrets に X のキーが必要）
+# "api"    : X API で自動投稿。X と連携できるまで（キー未登録・未連携・連携切れ）は自動で manual の動きになる
 # "manual" : 投稿せず out/TODAY.md にワンタップ投稿リンクを書き出す
-post_mode = "manual"
+post_mode = "api"
+
+[x]
+# X の開発者コンソールに登録するコールバック URL（1文字でも違うと連携できない。変える時はコンソール側も変える）
+callback_url = "https://vvulo.github.io/yourname.github.io/x-auth/"
 
 [compliance]
 # ステマ規制対応：アフィリエイト投稿の先頭に必ず付ける

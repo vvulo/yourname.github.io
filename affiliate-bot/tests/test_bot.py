@@ -1,10 +1,18 @@
+import base64
 import csv
 import importlib
+import io
+import json
 import os
+import re
 import shutil
 import sys
 import tempfile
+import time
 import unittest
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -40,10 +48,13 @@ def fresh_env(now="2026-12-11T06:00:00+09:00", with_products=True):
         fill_products(tmp)
     os.environ["AFFBOT_ROOT"] = str(tmp)
     os.environ["AFFBOT_NOW"] = now
+    for k in ("X_CLIENT_ID", "X_CLIENT_SECRET", "X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET",
+              "GITHUB_TOKEN"):
+        os.environ.pop(k, None)  # 実行環境にキーがあっても、テストは未連携の状態から始める
     import bot.core
     importlib.reload(bot.core)
     mods = {}
-    for m in ("rank_programs", "content", "build_queue", "post", "learn", "build_site"):
+    for m in ("rank_programs", "content", "build_queue", "post", "learn", "build_site", "xauth"):
         mods[m] = importlib.reload(importlib.import_module(f"bot.{m}"))
     return tmp, bot.core, mods
 
@@ -51,6 +62,9 @@ def fresh_env(now="2026-12-11T06:00:00+09:00", with_products=True):
 class FakeClient:
     def __init__(self):
         self.posts = []
+
+    def ensure_fresh(self):
+        return False
 
     def post(self, text):
         self.posts.append(text)
@@ -177,6 +191,59 @@ class TestOAuth(unittest.TestCase):
                               "kAcSOqF21Fu85e7zjz7ZN2U4ZRhfV3WpwPAoE3Z7kBw",
                               "LswwdoUaIvS8ltyTt5jkRh4J50vUPVVHtR2YPi5kE")
         self.assertEqual(sig, "hCtSmYh+iHYCEqBWrE7C7hYmtUk=")
+
+
+def link_x(expires_in=7200):
+    """OAuth 2.0 で連携済みの状態にする（fresh_env のあとで呼ぶ）。"""
+    from bot import xapi
+    os.environ["X_CLIENT_ID"], os.environ["X_CLIENT_SECRET"] = "cid", "csecret"
+    xapi.save_tokens({"access_token": "at0", "refresh_token": "rt0", "expires_at": int(time.time()) + expires_in,
+                      "scope": xapi.SCOPES, "username": "nk_jimu_ai", "user_id": "1"}, "csecret")
+    return xapi
+
+
+class FakeX:
+    """xapi._send の代わりに差し込む、X のトークンエンドポイントと API の真似。"""
+
+    def __init__(self, username="nk_jimu_ai"):
+        self.username = username
+        self.refresh_ok = True
+        self.unauthorized = 0   # この回数だけ API が 401 を返す
+        self.issued = 0
+        self.calls = []
+
+    def _error(self, url, code, body):
+        return urllib.error.HTTPError(url, code, "error", None, io.BytesIO(body.encode()))
+
+    def __call__(self, req):
+        url, method = req.full_url, req.get_method()
+        form = {k: v[0] for k, v in urllib.parse.parse_qs((req.data or b"").decode(errors="replace")).items()}
+        self.calls.append({"method": method, "url": url, "auth": req.get_header("Authorization"), "form": form})
+        if url.endswith("/oauth2/token"):
+            if form["grant_type"] == "refresh_token" and not self.refresh_ok:
+                raise self._error(url, 400, '{"error":"invalid_request","error_description":"token was invalid"}')
+            self.issued += 1
+            return json.dumps({"token_type": "bearer", "expires_in": 7200, "scope": "tweet.read tweet.write",
+                               "access_token": f"at{self.issued}", "refresh_token": f"rt{self.issued}"}).encode()
+        if url.endswith("/oauth2/revoke"):
+            return b'{"revoked":true}'
+        if self.unauthorized:
+            self.unauthorized -= 1
+            raise self._error(url, 401, '{"title":"Unauthorized"}')
+        if "/users/me" in url:
+            return json.dumps({"data": {"id": "1", "username": self.username,
+                                        "public_metrics": {"followers_count": 7}}}).encode()
+        if url.endswith("/tweets") and method == "POST":
+            return b'{"data":{"id":"555"}}'
+        raise AssertionError(f"想定外のリクエスト: {method} {url}")
+
+
+def use_fake_x(test, fake):
+    from bot import xapi
+    real = xapi._send
+    xapi._send = fake
+    test.addCleanup(setattr, xapi, "_send", real)
+    return fake
 
 
 def set_config(tmp, old, new):
@@ -316,7 +383,7 @@ class TestQueue(unittest.TestCase):
 
     def test_api_mode_has_no_hashtag(self):
         tmp, core, m = fresh_env()
-        set_config(tmp, 'post_mode = "manual"', 'post_mode = "api"')
+        link_x()  # X と連携できている間は自動投稿になるので、ハッシュタグを付けない
         q = self._build_days(core, m, 9)
         self.assertTrue(all("#" not in i["text"] for i in q if i["kind"] == "almanac"))
 
@@ -372,6 +439,7 @@ class TestQueue(unittest.TestCase):
 class TestSite(unittest.TestCase):
     def test_calendar_page(self):
         tmp, core, m = fresh_env()
+        set_config(tmp, 'x_handle = "nk_jimu_ai"', 'x_handle = ""')
         cfg = core.load_config()
         page = m["build_site"].render(cfg, [], core.now(cfg).date())
         self.assertIn("12/16（水）", page)
@@ -389,7 +457,7 @@ class TestSite(unittest.TestCase):
 
     def test_account_link_and_month_image(self):
         tmp, core, m = fresh_env()
-        set_config(tmp, 'x_handle = ""', 'x_handle = "koyomi_kaiun"')
+        set_config(tmp, 'x_handle = "nk_jimu_ai"', 'x_handle = "koyomi_kaiun"')
         (tmp / "brand" / "monthly").mkdir(parents=True)
         (tmp / "brand" / "monthly" / "2026-12.jpg").write_bytes(b"jpg")
         cfg = core.load_config()
@@ -498,6 +566,338 @@ class TestPostAndLearn(unittest.TestCase):
         m["post"].run_manual(cfg, queue, core.now(cfg).replace(day=31))
         text = (tmp / "out" / "TODAY.md").read_text(encoding="utf-8")
         self.assertIn("[1月の開運日一覧の画像](../brand/monthly/2027-01.jpg)", text)
+
+
+class TestXAuth(unittest.TestCase):
+    """OAuth 2.0（X の新しいアプリで使える唯一の方式）まわり。"""
+
+    def test_seal_roundtrip_and_tamper(self):
+        from bot import xapi
+        blob = xapi.seal({"refresh_token": "rt-secret"}, "key-1")
+        self.assertNotIn("rt-secret", json.dumps(blob))
+        self.assertEqual(xapi.unseal(blob, "key-1"), {"refresh_token": "rt-secret"})
+        self.assertIsNone(xapi.unseal(blob, "key-2"))              # 鍵が違う
+        self.assertIsNone(xapi.unseal(dict(blob, ct=blob["ct"][:-2] + "AA"), "key-1"))  # 改ざん
+        self.assertNotEqual(xapi.seal({"a": 1}, "k")["ct"], xapi.seal({"a": 1}, "k")["ct"])  # 毎回ちがう乱数
+
+    def test_authorize_url(self):
+        from bot import xapi
+        import hashlib
+        verifier, challenge = xapi.pkce_pair()
+        self.assertTrue(43 <= len(verifier) <= 128)
+        want = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+        self.assertEqual(challenge, want)
+        url = xapi.authorize_url("cid", "https://example.com/x-auth/", "st.sub", challenge)
+        self.assertTrue(url.startswith("https://x.com/i/oauth2/authorize?response_type=code&client_id=cid&"))
+        self.assertIn("redirect_uri=https%3A%2F%2Fexample.com%2Fx-auth%2F", url)
+        self.assertIn("scope=tweet.read%20tweet.write%20users.read%20offline.access", url)
+        self.assertIn("code_challenge_method=S256", url)
+
+    def test_status_without_link(self):
+        tmp, core, m = fresh_env()
+        from bot import xapi
+        cfg = core.load_config()
+        self.assertEqual(cfg["mode"]["post_mode"], "api")
+        self.assertEqual(xapi.connection_status(), "none")
+        self.assertEqual(xapi.effective_mode(cfg), "manual")       # 連携するまでは手で投稿する一覧を出す
+        os.environ["X_CLIENT_ID"], os.environ["X_CLIENT_SECRET"] = "cid", "csecret"
+        self.assertEqual(xapi.connection_status(), "unlinked")
+        self.assertEqual(xapi.effective_mode(cfg), "manual")
+        m["build_queue"].build()
+        m["post"].main()
+        text = (tmp / "out" / "TODAY.md").read_text(encoding="utf-8")
+        self.assertIn("「X連携」→ Run workflow を実行すると", text)
+        self.assertIn("🌙今日の暦", text)
+
+    def test_refresh_rotates_and_is_saved_encrypted(self):
+        tmp, core, m = fresh_env()
+        xapi = link_x(expires_in=0)                                 # アクセストークンは期限切れ
+        fake = use_fake_x(self, FakeX())
+        self.assertEqual(xapi.connection_status(), "oauth2")
+        self.assertEqual(xapi.XClient().post("こんにちは"), "555")
+        token_call, post_call = fake.calls
+        self.assertEqual(token_call["url"], "https://api.x.com/2/oauth2/token")
+        self.assertEqual(token_call["auth"], "Basic " + base64.b64encode(b"cid:csecret").decode())
+        self.assertEqual(token_call["form"], {"grant_type": "refresh_token", "refresh_token": "rt0"})
+        self.assertEqual(post_call["auth"], "Bearer at1")
+        # 新しい更新用トークンがすぐ保存され、ファイルには平文で残らない
+        saved = xapi.load_tokens("csecret")
+        self.assertEqual((saved["access_token"], saved["refresh_token"], saved["username"]), ("at1", "rt1", "nk_jimu_ai"))
+        raw = (tmp / "state" / "x_token.json").read_text(encoding="utf-8")
+        self.assertTrue("rt1" not in raw and "at1" not in raw)
+        # 期限内なら更新しない
+        xapi.XClient().post("もう一度")
+        self.assertEqual([c["url"].rsplit("/", 1)[-1] for c in fake.calls], ["token", "tweets", "tweets"])
+
+    def test_unauthorized_refreshes_once(self):
+        fresh_env()
+        xapi = link_x()
+        fake = use_fake_x(self, FakeX())
+        fake.unauthorized = 1
+        self.assertEqual(xapi.XClient().post("x"), "555")
+        self.assertEqual([c["url"].rsplit("/", 1)[-1] for c in fake.calls], ["tweets", "token", "tweets"])
+        self.assertEqual(xapi.load_tokens("csecret")["refresh_token"], "rt1")
+        fake.unauthorized = 2                                       # 更新しても 401 なら連携切れ
+        with self.assertRaises(xapi.XAuthError):
+            xapi.XClient().post("x")
+        self.assertEqual(xapi.connection_status(), "reconnect")
+
+    def test_dead_link_falls_back_to_manual_and_notifies_once(self):
+        tmp, core, m = fresh_env(now="2026-12-11T06:00:00+09:00")
+        xapi = link_x(expires_in=0)
+        fake = use_fake_x(self, FakeX())
+        fake.refresh_ok = False
+        m["build_queue"].build()
+        os.environ["AFFBOT_NOW"] = "2026-12-11T07:20:00+09:00"
+        m["post"].main()
+        self.assertEqual(xapi.connection_status(), "reconnect")
+        self.assertEqual(xapi.effective_mode(core.load_config()), "manual")
+        morning = next(q for q in core.load_queue() if q["id"] == "202612110710")
+        self.assertEqual(morning["status"], "pending")              # 投稿の失敗にはしない
+        text = (tmp / "out" / "TODAY.md").read_text(encoding="utf-8")
+        self.assertIn("連携が切れている", text)
+        self.assertIn("🌙今日の暦", text)                           # 手で投稿できるように全部出す
+        self.assertFalse([c for c in fake.calls if c["url"].endswith("/tweets")])
+        m["learn"].run()                                            # 連携切れでも止まらない
+
+        issues = []
+        m["xauth"].open_issue = lambda title, body: issues.append((title, body)) or 7
+        m["xauth"].notify()
+        m["xauth"].notify()
+        self.assertEqual([t for t, _ in issues], [m["xauth"].RECONNECT_TITLE])
+        self.assertIn("invalid_request", issues[0][1])
+        self.assertEqual(core.read_json(tmp / "state" / "x_token.json", {})["notice_issue"], 7)
+
+    def test_connect_flow(self):
+        tmp, core, m = fresh_env()
+        from bot import xapi
+        os.environ["X_CLIENT_ID"], os.environ["X_CLIENT_SECRET"] = "cid", "csecret"
+        fake = use_fake_x(self, FakeX(username="someone_else"))
+        cfg = core.load_config()
+        flow = m["xauth"].Flow(cfg, "cid", "csecret", "quick-brown-fox")
+        # コールバック用ページ（x-auth/index.html）の正規表現が、実際の state を通すこと
+        page = (SRC.parent / "x-auth" / "index.html").read_text(encoding="utf-8")
+        pattern = re.search(r"var m = /(.+?)/\.exec\(state\)", page).group(1)
+        self.assertEqual(re.fullmatch(pattern.strip("^$"), flow.state).group(1), "quick-brown-fox")
+        self.assertIn("redirect_uri=" + urllib.parse.quote(cfg["x"]["callback_url"], safe=""), flow.url)
+
+        self.assertFalse(flow.handle({"state": "old", "code": "c"})[0])
+        self.assertFalse(flow.handle({"state": flow.state, "error": "access_denied"})[0])
+        self.assertFalse(fake.calls)                                # ここまで X には何も送らない
+        # 別のアカウントで許可された → 保存せず、許可を取り消す
+        ok, msg = flow.handle({"state": flow.state, "code": "code-1"})
+        self.assertFalse(ok)
+        self.assertIn("@someone_else", msg)
+        self.assertEqual(xapi.connection_status(), "unlinked")
+        self.assertEqual([c["form"].get("token") for c in fake.calls if c["url"].endswith("/revoke")], ["at1", "rt1"])
+        # 正しいアカウントで許可（大文字小文字は区別しない）
+        fake.username = "NK_Jimu_AI"
+        ok, msg = flow.handle({"state": flow.state, "code": "code-2"})
+        self.assertTrue(ok, msg)
+        exchange = [c for c in fake.calls if c["url"].endswith("/token")][-1]
+        self.assertEqual(exchange["form"], {"grant_type": "authorization_code", "code": "code-2",
+                                            "redirect_uri": cfg["x"]["callback_url"], "code_verifier": flow.verifier})
+        self.assertEqual(exchange["auth"], "Basic " + base64.b64encode(b"cid:csecret").decode())
+        self.assertTrue(flow.done.is_set())
+        self.assertEqual(xapi.connection_status(), "oauth2")
+        self.assertEqual(xapi.effective_mode(cfg), "api")
+        saved = xapi.load_tokens("csecret")
+        self.assertEqual((saved["refresh_token"], saved["username"]), ("rt2", "NK_Jimu_AI"))
+        self.assertTrue(flow.handle({"state": flow.state, "code": "code-3"})[0])  # 二度押しても壊れない
+        self.assertEqual(len([c for c in fake.calls if c["url"].endswith("/token")]), 2)
+
+    def test_connect_reports_x_errors_and_limits_attempts(self):
+        tmp, core, m = fresh_env()
+        from bot import xapi
+        os.environ["X_CLIENT_ID"], os.environ["X_CLIENT_SECRET"] = "cid", "csecret"
+        fake = use_fake_x(self, FakeX())
+        flow = m["xauth"].Flow(core.load_config(), "cid", "csecret", "abc-def")
+        fake.unauthorized = 2                                       # 許可は通ったが API が使えない（クレジット未購入など）
+        ok, msg = flow.handle({"state": flow.state, "code": "c1"})
+        self.assertFalse(ok)
+        self.assertIn("クレジット", msg)
+        self.assertIn("401", msg)                                   # X の応答を画面に出す
+        self.assertEqual(xapi.connection_status(), "unlinked")
+        self.assertTrue([c for c in fake.calls if c["url"].endswith("/revoke")])
+        for _ in range(m["xauth"].MAX_ATTEMPTS):
+            ok, msg = flow.handle({"state": flow.state, "code": "c"})
+            if ok:
+                break
+        flow.done.clear()                                           # 上限を超えた後は X に送らない
+        before = len(fake.calls)
+        flow.attempts = m["xauth"].MAX_ATTEMPTS
+        self.assertIn("回数が多すぎます", flow.handle({"state": flow.state, "code": "c"})[1])
+        self.assertEqual(len(fake.calls), before)
+
+    def test_callback_server(self):
+        tmp, core, m = fresh_env()
+        os.environ["X_CLIENT_ID"], os.environ["X_CLIENT_SECRET"] = "cid", "csecret"
+        use_fake_x(self, FakeX())
+        import threading
+        from http.server import ThreadingHTTPServer
+        box = {}
+        server = ThreadingHTTPServer(("127.0.0.1", 0), m["xauth"].make_handler(box))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        base = f"http://127.0.0.1:{server.server_address[1]}"
+        self.assertEqual(opener.open(base + "/ping", timeout=5).read(), b"ok")
+        flow = box["flow"] = m["xauth"].Flow(core.load_config(), "cid", "csecret", "abc-def")
+        bad = opener.open(base + "/cb?state=nope&code=c", timeout=5).read().decode()
+        self.assertIn("うまくいきませんでした", bad)
+        q = urllib.parse.urlencode({"state": flow.state, "code": "good"})
+        good = opener.open(base + "/cb?" + q, timeout=5).read().decode()
+        self.assertIn("@nk_jimu_ai と連携できました", good)
+        self.assertTrue(flow.done.is_set())
+
+    def test_connect_end_to_end_with_fake_tunnel(self):
+        # トンネルの代わりに「URL を表示して待つだけ」の偽物を置き、連携の一連の流れを通す
+        tmp, core, m = fresh_env()
+        from bot import xapi
+        import socket
+        import threading
+        xauth = m["xauth"]
+        os.environ["X_CLIENT_ID"], os.environ["X_CLIENT_SECRET"] = "cid", "csecret"
+        use_fake_x(self, FakeX())
+        tunnel = tmp / "cloudflared"
+        tunnel.write_text("#!/bin/sh\necho 'INF Requesting new quick Tunnel on trycloudflare.com...'\n"
+                          "echo 'INF |  https://quick-brown-fox.trycloudflare.com  |'\nexec sleep 30\n")
+        tunnel.chmod(0o755)
+        os.environ["CLOUDFLARED"] = str(tunnel)
+        self.addCleanup(os.environ.pop, "CLOUDFLARED", None)
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            xauth.PORT = sock.getsockname()[1]
+        xauth.WAIT_SECONDS = 20
+        xauth.wait_reachable = lambda sub, seconds=45: True
+        opened, closed, result = [], [], {}
+        xauth.open_issue = lambda title, body: opened.append(body) or 3
+        xauth.close_issue = lambda number, body=None: closed.append((number, body))
+        worker = threading.Thread(target=lambda: result.update(rc=xauth.connect()))
+        worker.start()
+        deadline = time.time() + 15
+        while not opened and time.time() < deadline:
+            time.sleep(0.1)
+        self.assertTrue(opened, "許可用のリンクが Issue に出ていない")
+        self.assertIn("@nk_jimu_ai", opened[0])
+        link = re.search(r"\((https://x\.com/i/oauth2/authorize[^)]+)\)", opened[0]).group(1)
+        state = urllib.parse.parse_qs(urllib.parse.urlsplit(link).query)["state"][0]
+        self.assertTrue(state.endswith(".quick-brown-fox"))
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        q = urllib.parse.urlencode({"state": state, "code": "abc"})
+        page = opener.open(f"http://127.0.0.1:{xauth.PORT}/cb?{q}", timeout=10).read().decode()
+        self.assertIn("連携できました", page)
+        worker.join(15)
+        self.assertEqual(result.get("rc"), 0)
+        self.assertEqual(xapi.connection_status(), "oauth2")
+        self.assertEqual(closed[0][0], 3)
+        self.assertIn("連携できました", closed[0][1])
+
+    def test_connect_needs_secrets(self):
+        tmp, core, m = fresh_env()
+        self.assertEqual(m["xauth"].connect(), 1)                   # キー未登録なら何もせず終わる
+
+    def test_posts_due_before_linking_stay_by_hand(self):
+        # 朝の分を手で投稿したあと昼に連携した日は、朝の分を自動で送り直さない（二重投稿を防ぐ）
+        tmp, core, m = fresh_env(now="2026-12-11T06:00:00+09:00")
+        m["build_queue"].build()
+        os.environ["AFFBOT_NOW"] = "2026-12-11T09:30:00+09:00"
+        cfg = core.load_config()
+        xapi = link_x()
+        tok = xapi.load_tokens("csecret")
+        tok["connected_at"] = int(core.now(cfg).timestamp())        # 09:30 に連携
+        xapi.save_tokens(tok, "csecret")
+        fake = use_fake_x(self, FakeX())
+        m["post"].main()
+        by_id = {q["id"]: q for q in core.load_queue()}
+        self.assertEqual(by_id["202612110710"]["status"], "pending")
+        self.assertFalse(fake.calls)
+        text = (tmp / "out" / "TODAY.md").read_text(encoding="utf-8")
+        self.assertIn("12/11 07:10  🌙今日の暦", text)              # 手で投稿する一覧には残す
+        self.assertNotIn("12/11 12:15", text)                       # 連携後の分は自動なので載せない
+        os.environ["AFFBOT_NOW"] = "2026-12-11T12:20:00+09:00"
+        m["post"].main()
+        by_id = {q["id"]: q for q in core.load_queue()}
+        self.assertEqual(by_id["202612111215"]["status"], "posted")
+        self.assertEqual(by_id["202612110710"]["status"], "pending")
+        self.assertEqual(len([c for c in fake.calls if c["url"].endswith("/tweets")]), 1)
+
+    def test_reveal_of_hand_posted_pick_stays_by_hand(self):
+        # 3択を手で投稿したあとに連携した日は、夜の答え合わせも手で投稿する一覧に残す
+        tmp, core, m = fresh_env(now="2026-12-12T06:00:00+09:00")   # 土曜（3択の日）
+        m["build_queue"].build()
+        os.environ["AFFBOT_NOW"] = "2026-12-12T21:35:00+09:00"
+        cfg = core.load_config()
+        xapi = link_x()
+        tok = xapi.load_tokens("csecret")
+        tok["connected_at"] = int(core.now(cfg).replace(hour=15, minute=0).timestamp())  # 15:00 に連携
+        xapi.save_tokens(tok, "csecret")
+        fake = use_fake_x(self, FakeX())
+        m["post"].main()
+        by_id = {q["id"]: q for q in core.load_queue()}
+        self.assertEqual((by_id["202612121215"]["kind"], by_id["202612122130"]["kind"]), ("pick", "reveal"))
+        self.assertEqual(by_id["202612122130"]["status"], "pending")
+        self.assertEqual(by_id["202612121830"]["status"], "skipped")  # 18:30 は遅れすぎ（3時間超）
+        self.assertIn("🔮3択の答え合わせ", (tmp / "out" / "TODAY.md").read_text(encoding="utf-8"))
+        self.assertFalse([c for c in fake.calls if c["url"].endswith("/tweets")])
+
+    def test_api_posts_without_hashtag(self):
+        # 手で投稿していた間に作られた朝の投稿（ハッシュタグ付き）を、連携後に自動で送る時は外す
+        tmp, core, m = fresh_env(now="2026-12-16T00:10:00+09:00")
+        m["build_queue"].build()
+        cfg = core.load_config()
+        queue = core.load_queue()
+        morning = next(q for q in queue if q["id"] == "202612160710")
+        self.assertTrue(morning["text"].endswith("#天赦日"))
+        client = FakeClient()
+        m["post"].run_api(cfg, queue, core.now(cfg).replace(hour=7, minute=15), client)
+        self.assertEqual(morning["status"], "posted")
+        self.assertNotIn("#", client.posts[0])
+        self.assertEqual(morning["text"], client.posts[0])
+        self.assertTrue(client.posts[0].startswith("今日は天赦日"))
+
+    def test_failed_post_is_listed_and_notified(self):
+        tmp, core, m = fresh_env(now="2026-12-11T06:00:00+09:00")
+        m["build_queue"].build()
+        os.environ["AFFBOT_NOW"] = "2026-12-11T07:20:00+09:00"
+        cfg = core.load_config()
+        queue = core.load_queue()
+
+        class Refusing(FakeClient):
+            def post(self, text):
+                raise RuntimeError("X API POST /tweets -> 403: credits")
+
+        m["post"].run_api(cfg, queue, core.now(cfg), Refusing())
+        morning = next(q for q in queue if q["id"] == "202612110710")
+        self.assertEqual(morning["status"], "failed")
+        m["post"].run_manual(cfg, queue, core.now(cfg), links_only=True)
+        text = (tmp / "out" / "TODAY.md").read_text(encoding="utf-8")
+        self.assertIn("🌙今日の暦（自動投稿に失敗）", text)
+        self.assertIn("403: credits", text)
+        core.save_queue(queue)
+        issues = []
+        m["xauth"].open_issue = lambda title, body: issues.append((title, body)) or 9
+        m["xauth"].notify()
+        m["xauth"].notify()
+        self.assertEqual([t for t, _ in issues], [m["xauth"].FAILED_TITLE])
+        self.assertIn("403: credits", issues[0][1])
+
+    def test_network_trouble_keeps_items_pending(self):
+        tmp, core, m = fresh_env(now="2026-12-11T06:00:00+09:00")
+        m["build_queue"].build()
+        os.environ["AFFBOT_NOW"] = "2026-12-11T07:20:00+09:00"
+        cfg = core.load_config()
+        queue = core.load_queue()
+
+        class Offline(FakeClient):
+            def ensure_fresh(self):
+                raise OSError("network is unreachable")
+
+        client = Offline()
+        self.assertEqual(m["post"].run_api(cfg, queue, core.now(cfg), client), 0)
+        self.assertEqual(next(q for q in queue if q["id"] == "202612110710")["status"], "pending")
+        self.assertFalse(client.posts)
 
 
 if __name__ == "__main__":
