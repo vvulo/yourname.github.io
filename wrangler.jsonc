@@ -1,9 +1,11 @@
 {
   // Cloudflare Workers の設定。公開するのは _koyomi/（開運日カレンダーのページ）だけ。
-  // name は Cloudflare 側のプロジェクト名と同じにする（違うとビルドが失敗する）。
+  // name は Cloudflare 側のプロジェクト名と同じにする。
   "name": "yourname-github-io",
   "compatibility_date": "2026-12-11",
   "assets": {
     "directory": "./_koyomi"
-  }
+  },
+  // 作業用ブランチの試しビルド（wrangler preview）に必要。中身は空でよい。
+  "previews": {}
 }
