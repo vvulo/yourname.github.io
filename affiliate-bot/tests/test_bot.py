@@ -39,7 +39,8 @@ def fill_products(tmp):
 
 def fresh_env(now="2026-12-11T06:00:00+09:00", with_products=True):
     """一時フォルダに設定とデータを複製し、そこを作業場所にする。"""
-    tmp = Path(tempfile.mkdtemp())
+    tmp = Path(tempfile.mkdtemp()) / "affiliate-bot"  # 1つ上のフォルダ（picks/ などの出力先）もテストごとに分ける
+    tmp.mkdir()
     shutil.copy(SRC / "config.toml", tmp / "config.toml")
     shutil.copytree(SRC / "data", tmp / "data")
     shutil.copytree(SRC / "templates", tmp / "templates")
@@ -198,14 +199,14 @@ def link_x(expires_in=7200):
     from bot import xapi
     os.environ["X_CLIENT_ID"], os.environ["X_CLIENT_SECRET"] = "cid", "csecret"
     xapi.save_tokens({"access_token": "at0", "refresh_token": "rt0", "expires_at": int(time.time()) + expires_in,
-                      "scope": xapi.SCOPES, "username": "nk_jimu_ai", "user_id": "1"}, "csecret")
+                      "scope": xapi.SCOPES, "username": "nk_unmei", "user_id": "1"}, "csecret")
     return xapi
 
 
 class FakeX:
     """xapi._send の代わりに差し込む、X のトークンエンドポイントと API の真似。"""
 
-    def __init__(self, username="nk_jimu_ai"):
+    def __init__(self, username="nk_unmei"):
         self.username = username
         self.refresh_ok = True
         self.unauthorized = 0   # この回数だけ API が 401 を返す
@@ -439,7 +440,7 @@ class TestQueue(unittest.TestCase):
 class TestSite(unittest.TestCase):
     def test_calendar_page(self):
         tmp, core, m = fresh_env()
-        set_config(tmp, 'x_handle = "nk_jimu_ai"', 'x_handle = ""')
+        set_config(tmp, 'x_handle = "nk_unmei"', 'x_handle = ""')
         cfg = core.load_config()
         page = m["build_site"].render(cfg, [], core.now(cfg).date())
         self.assertIn("12/16（水）", page)
@@ -457,14 +458,75 @@ class TestSite(unittest.TestCase):
 
     def test_account_link_and_month_image(self):
         tmp, core, m = fresh_env()
-        set_config(tmp, 'x_handle = "nk_jimu_ai"', 'x_handle = "koyomi_kaiun"')
+        set_config(tmp, 'x_handle = "nk_unmei"', 'x_handle = "koyomi_kaiun"')
         (tmp / "brand" / "monthly").mkdir(parents=True)
         (tmp / "brand" / "monthly" / "2026-12.jpg").write_bytes(b"jpg")
         cfg = core.load_config()
         page = m["build_site"].render(cfg, [], core.now(cfg).date())
         self.assertIn('href="https://x.com/koyomi_kaiun"', page)
         self.assertIn("DM での鑑定や勧誘は行っていません", page)
-        self.assertIn(f"../{tmp.name}/brand/monthly/2026-12.jpg", page)
+        self.assertIn('src="img/2026-12.jpg"', page)               # 画像は出力先に複製して使う
+
+    def test_terms_explain_every_label_without_assertions(self):
+        tmp, core, m = fresh_env()
+        cfg = core.load_config()
+        site = m["build_site"]
+        terms = {t["tag"]: t for t in site.terms()}
+        for tag in ("一粒万倍日", "天赦日", "寅の日", "巳の日", "己巳の日", "甲子の日", "大安", "不成就日", "新月", "満月"):
+            self.assertIn(tag, terms)
+            text = terms[tag]["text"]
+            self.assertTrue(core.is_clean(text, cfg), text)          # 断定・保証の言い回しを使わない
+            if tag not in ("新月", "満月", "不成就日", "大安"):
+                self.assertTrue("とされ" in text or "いわれ" in text, text)
+            self.assertTrue("とされ" in text or "いわれ" in text or "人もいます" in text, text)
+        self.assertEqual(len({t["anchor"] for t in terms.values()}), len(terms))
+        # カレンダーに出る名前は、どれも説明へ飛べる
+        shown = set()
+        d = date(2026, 12, 1)
+        while d < date(2027, 12, 31):
+            info = koyomi.day_info(d)
+            shown.update(koyomi.highlights(info) + (["大安"] if "大安" in info["tags"] else []))
+            d += timedelta(days=1)
+        self.assertFalse(shown - set(terms))
+        page = site.render(cfg, [], core.now(cfg).date())
+        self.assertIn('<a class="chip top" href="#tenshanichi">天赦日</a>', page)
+        self.assertIn('<div class="term" id="tenshanichi"><dt>天赦日', page)
+        self.assertIn("それぞれの日の意味", page)
+        self.assertIn('<a href="#fujojubi">不成就日</a>と重なります', page)   # 12/21 は己巳の日と不成就日が重なる
+        self.assertNotIn("<span class=\"chip", page)
+
+    def test_site_output_before_and_after_moving(self):
+        tmp, core, m = fresh_env()
+        (tmp / "brand" / "monthly").mkdir(parents=True)
+        (tmp / "brand" / "monthly" / "2026-12.jpg").write_bytes(b"jpg")
+        picks, site = tmp.parent / "picks", tmp.parent / "_koyomi"
+        # 移す前：外部用のフォルダには商品リンクつき、GitHub Pages に出る picks/ はカレンダーのみ
+        m["build_site"].main()
+        outside = (site / "index.html").read_text(encoding="utf-8")
+        github = (picks / "index.html").read_text(encoding="utf-8")
+        self.assertIn('rel="sponsored noopener"', outside)
+        self.assertNotIn("sponsored", github)
+        self.assertNotIn("【PR】", github)
+        self.assertIn("天赦日", github)
+        self.assertEqual((site / "img" / "2026-12.jpg").read_bytes(), b"jpg")
+        self.assertTrue((picks / "img" / "2026-12.jpg").exists())
+        self.assertIn('<link rel="canonical" href="https://vvulo.github.io/yourname.github.io/picks/">', outside)
+        # 月が替わったら古い画像は消す
+        (tmp / "brand" / "monthly" / "2027-01.jpg").write_bytes(b"jan")
+        os.environ["AFFBOT_NOW"] = "2027-01-02T06:00:00+09:00"
+        m["build_site"].main()
+        self.assertEqual([p.name for p in (site / "img").iterdir()], ["2027-01.jpg"])
+        # 移した後：picks/ は新しいアドレスへの案内だけになる
+        set_config(tmp, 'picks_url = "https://vvulo.github.io/yourname.github.io/picks/"',
+                   'picks_url = "https://tsuki-koyomi.example.net/"')
+        m["build_site"].main()
+        github = (picks / "index.html").read_text(encoding="utf-8")
+        outside = (site / "index.html").read_text(encoding="utf-8")
+        self.assertIn('content="0; url=https://tsuki-koyomi.example.net/"', github)
+        self.assertNotIn("天赦日", github)
+        self.assertFalse((picks / "img").exists())
+        self.assertIn('<link rel="canonical" href="https://tsuki-koyomi.example.net/">', outside)
+        self.assertIn('rel="sponsored noopener"', outside)
 
 
 class TestPostAndLearn(unittest.TestCase):
@@ -622,7 +684,7 @@ class TestXAuth(unittest.TestCase):
         self.assertEqual(post_call["auth"], "Bearer at1")
         # 新しい更新用トークンがすぐ保存され、ファイルには平文で残らない
         saved = xapi.load_tokens("csecret")
-        self.assertEqual((saved["access_token"], saved["refresh_token"], saved["username"]), ("at1", "rt1", "nk_jimu_ai"))
+        self.assertEqual((saved["access_token"], saved["refresh_token"], saved["username"]), ("at1", "rt1", "nk_unmei"))
         raw = (tmp / "state" / "x_token.json").read_text(encoding="utf-8")
         self.assertTrue("rt1" not in raw and "at1" not in raw)
         # 期限内なら更新しない
@@ -691,7 +753,7 @@ class TestXAuth(unittest.TestCase):
         self.assertEqual(xapi.connection_status(), "unlinked")
         self.assertEqual([c["form"].get("token") for c in fake.calls if c["url"].endswith("/revoke")], ["at1", "rt1"])
         # 正しいアカウントで許可（大文字小文字は区別しない）
-        fake.username = "NK_Jimu_AI"
+        fake.username = "NK_Unmei"
         ok, msg = flow.handle({"state": flow.state, "code": "code-2"})
         self.assertTrue(ok, msg)
         exchange = [c for c in fake.calls if c["url"].endswith("/token")][-1]
@@ -702,7 +764,7 @@ class TestXAuth(unittest.TestCase):
         self.assertEqual(xapi.connection_status(), "oauth2")
         self.assertEqual(xapi.effective_mode(cfg), "api")
         saved = xapi.load_tokens("csecret")
-        self.assertEqual((saved["refresh_token"], saved["username"]), ("rt2", "NK_Jimu_AI"))
+        self.assertEqual((saved["refresh_token"], saved["username"]), ("rt2", "NK_Unmei"))
         self.assertTrue(flow.handle({"state": flow.state, "code": "code-3"})[0])  # 二度押しても壊れない
         self.assertEqual(len([c for c in fake.calls if c["url"].endswith("/token")]), 2)
 
@@ -748,7 +810,7 @@ class TestXAuth(unittest.TestCase):
         self.assertIn("うまくいきませんでした", bad)
         q = urllib.parse.urlencode({"state": flow.state, "code": "good"})
         good = opener.open(base + "/cb?" + q, timeout=5).read().decode()
-        self.assertIn("@nk_jimu_ai と連携できました", good)
+        self.assertIn("@nk_unmei と連携できました", good)
         self.assertTrue(flow.done.is_set())
 
     def test_connect_end_to_end_with_fake_tunnel(self):
@@ -780,7 +842,7 @@ class TestXAuth(unittest.TestCase):
         while not opened and time.time() < deadline:
             time.sleep(0.1)
         self.assertTrue(opened, "許可用のリンクが Issue に出ていない")
-        self.assertIn("@nk_jimu_ai", opened[0])
+        self.assertIn("@nk_unmei", opened[0])
         link = re.search(r"\((https://x\.com/i/oauth2/authorize[^)]+)\)", opened[0]).group(1)
         state = urllib.parse.parse_qs(urllib.parse.urlsplit(link).query)["state"][0]
         self.assertTrue(state.endswith(".quick-brown-fox"))

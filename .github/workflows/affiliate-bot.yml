@@ -62,4 +62,4 @@ jobs:
       - name: Save state
         if: always()
         run: |
-          bash tools/save_state.sh "bot: update queue/state" state out ../picks
+          bash tools/save_state.sh "bot: update queue/state" state out ../picks ../_koyomi
