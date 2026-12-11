@@ -1,0 +1,5 @@
+[
+  {"id": "eve_do", "text": "📌明日{md}({wd})は【{tags}】\n\n{meaning}。\n\nやると良いとされること\n・{do1}\n・{do2}\n・{do3}{note}"},
+  {"id": "eve_prep", "text": "明日は{tags}✨\n\n{meaning}。\n\n今夜のうちに準備しておくと◎\n✅ {do1}\n✅ {do2}\n✅ {do3}{note}"},
+  {"id": "eve_remind", "text": "【お知らせ】明日{md}({wd})は{tags}です。\n\n{meaning}。\n「{do1}」「{do2}」を考えている人は明日がチャンス{note}"}
+]

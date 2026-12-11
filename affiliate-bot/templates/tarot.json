@@ -1,0 +1,5 @@
+[
+  {"id": "tar_one", "text": "🔮今日のタロット1枚\n\n【{name}】\nキーワード：{keywords}\n\n{message}\n\n午後のヒントにどうぞ"},
+  {"id": "tar_msg", "text": "今日のカードは「{name}」🃏\n\n{message}\n\n（{keywords}）\n\n#タロット"},
+  {"id": "tar_ask", "text": "お昼のタロット1枚引き🔮\n\n出たカードは【{name}】\n{keywords}\n\n{message}\n\n今日のあなたに当てはまりそうですか？"}
+]
