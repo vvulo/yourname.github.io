@@ -27,7 +27,7 @@
     "has_link": false,
     "id": "202612120710",
     "scheduled_at": "2026-12-12T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "pick",
@@ -37,7 +37,7 @@
     "has_link": false,
     "id": "202612121215",
     "scheduled_at": "2026-12-12T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -47,7 +47,7 @@
     "has_link": false,
     "id": "202612121830",
     "scheduled_at": "2026-12-12T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "reveal",
@@ -58,7 +58,7 @@
     "pick_id": "202612121215",
     "id": "202612122130",
     "scheduled_at": "2026-12-12T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -168,6 +168,16 @@
     "has_link": false,
     "id": "202612151830",
     "scheduled_at": "2026-12-15T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_short",
+    "ref_id": "t43",
+    "text": "初午とはは、この3つだけ覚えておけばOK👇\n\n1. 2月最初の午の日\n2. 稲荷神社のお祭りの日\n3. いなり寿司を食べる習わしがある",
+    "has_link": false,
+    "id": "202612152130",
+    "scheduled_at": "2026-12-15T21:30:00+09:00",
     "status": "pending"
   }
 ]
