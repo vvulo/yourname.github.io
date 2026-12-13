@@ -68,7 +68,7 @@
     "has_link": false,
     "id": "202612130710",
     "scheduled_at": "2026-12-13T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -78,7 +78,7 @@
     "has_link": false,
     "id": "202612131215",
     "scheduled_at": "2026-12-13T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "weekly",
@@ -88,7 +88,7 @@
     "has_link": false,
     "id": "202612131830",
     "scheduled_at": "2026-12-13T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -98,7 +98,7 @@
     "has_link": false,
     "id": "202612132130",
     "scheduled_at": "2026-12-13T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -208,6 +208,17 @@
     "has_link": false,
     "id": "202612161830",
     "scheduled_at": "2026-12-16T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "reveal",
+    "template_id": "rev_ask",
+    "ref_id": "m08+m19+m11",
+    "text": "お昼の3択タロットの答えです🔮\n\nA【力】力まず、やわらかく粘る。優しさが強さになります\nB【太陽】遠慮なく楽しんで。明るさが人を引き寄せます\nC【正義】感情より事実を。落ち着いた判断が吉\n\nどれを選びましたか？",
+    "has_link": false,
+    "pick_id": "202612161215",
+    "id": "202612162130",
+    "scheduled_at": "2026-12-16T21:30:00+09:00",
     "status": "pending"
   }
 ]
