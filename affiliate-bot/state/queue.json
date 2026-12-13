@@ -199,5 +199,15 @@
     "id": "202612161215",
     "scheduled_at": "2026-12-16T12:15:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_question",
+    "ref_id": "t46",
+    "text": "おみくじの豆知識、知ってますか？\n\n✅ 吉凶の順番は神社やお寺で違う\n✅ 結んでも持ち帰ってもよいとされる\n✅ 大切なのは吉凶より書かれた言葉",
+    "has_link": false,
+    "id": "202612161830",
+    "scheduled_at": "2026-12-16T18:30:00+09:00",
+    "status": "pending"
   }
 ]
