@@ -108,7 +108,7 @@
     "has_link": false,
     "id": "202612140710",
     "scheduled_at": "2026-12-14T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -118,7 +118,7 @@
     "has_link": false,
     "id": "202612141215",
     "scheduled_at": "2026-12-14T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "eve",
@@ -128,7 +128,7 @@
     "has_link": false,
     "id": "202612141830",
     "scheduled_at": "2026-12-14T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -138,7 +138,7 @@
     "has_link": false,
     "id": "202612142130",
     "scheduled_at": "2026-12-14T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -249,6 +249,16 @@
     "has_link": false,
     "id": "202612171830",
     "scheduled_at": "2026-12-17T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_short",
+    "ref_id": "t07",
+    "text": "財布を新調する日の選び方は、この3つだけ覚えておけばOK👇\n\n1. 一粒万倍日・天赦日・寅の日が人気\n2. 吉日が重なる日はさらに人気\n3. 買う日でなく使い始める日でもよいとされる",
+    "has_link": false,
+    "id": "202612172130",
+    "scheduled_at": "2026-12-17T21:30:00+09:00",
     "status": "pending"
   }
 ]
