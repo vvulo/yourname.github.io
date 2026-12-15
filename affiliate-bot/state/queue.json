@@ -148,7 +148,7 @@
     "has_link": false,
     "id": "202612150710",
     "scheduled_at": "2026-12-15T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -158,7 +158,7 @@
     "has_link": false,
     "id": "202612151215",
     "scheduled_at": "2026-12-15T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "eve",
@@ -168,7 +168,7 @@
     "has_link": false,
     "id": "202612151830",
     "scheduled_at": "2026-12-15T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -178,7 +178,7 @@
     "has_link": false,
     "id": "202612152130",
     "scheduled_at": "2026-12-15T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -289,6 +289,16 @@
     "has_link": false,
     "id": "202612181830",
     "scheduled_at": "2026-12-18T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_question",
+    "ref_id": "t37",
+    "text": "鬼宿日の意味、知ってますか？\n\n✅ 二十八宿という暦注のひとつ\n✅ 万事に良いとされる吉日\n✅ 婚礼だけは避けるとされる",
+    "has_link": false,
+    "id": "202612182130",
+    "scheduled_at": "2026-12-18T21:30:00+09:00",
     "status": "pending"
   }
 ]
