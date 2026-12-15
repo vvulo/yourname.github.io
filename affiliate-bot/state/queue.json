@@ -280,5 +280,15 @@
     "id": "202612181215",
     "scheduled_at": "2026-12-18T12:15:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_share",
+    "ref_id": "t45",
+    "text": "七福神と縁のある日のメモ📝\n\n・弁財天は巳の日\n・毘沙門天は寅の日\n・大黒天は甲子の日が縁日とされる\n\n気になっている人がいたら教えてあげてください",
+    "has_link": false,
+    "id": "202612181830",
+    "scheduled_at": "2026-12-18T18:30:00+09:00",
+    "status": "pending"
   }
 ]
