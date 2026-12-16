@@ -320,5 +320,15 @@
     "id": "202612191215",
     "scheduled_at": "2026-12-19T12:15:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_question",
+    "ref_id": "t15",
+    "text": "占いとの上手な付き合い方、知ってますか？\n\n✅ 結果は「参考意見」として受け取る\n✅ 最後に決めるのは自分\n✅ 気になる結果は対策のヒントにする",
+    "has_link": false,
+    "id": "202612191830",
+    "scheduled_at": "2026-12-19T18:30:00+09:00",
+    "status": "pending"
   }
 ]
