@@ -188,7 +188,7 @@
     "has_link": false,
     "id": "202612160710",
     "scheduled_at": "2026-12-16T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "pick",
@@ -198,7 +198,7 @@
     "has_link": false,
     "id": "202612161215",
     "scheduled_at": "2026-12-16T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -208,7 +208,7 @@
     "has_link": false,
     "id": "202612161830",
     "scheduled_at": "2026-12-16T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "reveal",
@@ -219,7 +219,7 @@
     "pick_id": "202612161215",
     "id": "202612162130",
     "scheduled_at": "2026-12-16T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
