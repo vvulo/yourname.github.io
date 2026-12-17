@@ -229,7 +229,7 @@
     "has_link": false,
     "id": "202612170710",
     "scheduled_at": "2026-12-17T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -239,7 +239,7 @@
     "has_link": false,
     "id": "202612171215",
     "scheduled_at": "2026-12-17T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "eve",
@@ -249,7 +249,7 @@
     "has_link": false,
     "id": "202612171830",
     "scheduled_at": "2026-12-17T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -259,7 +259,7 @@
     "has_link": false,
     "id": "202612172130",
     "scheduled_at": "2026-12-17T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -370,6 +370,16 @@
     "has_link": false,
     "id": "202612201830",
     "scheduled_at": "2026-12-20T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_question",
+    "ref_id": "t52",
+    "text": "水星逆行とは、知ってますか？\n\n✅ 水星が逆向きに動いて見える期間\n✅ 年に3回ほど・1回約3週間\n✅ 連絡や予定の確認を丁寧にする時期とされる",
+    "has_link": false,
+    "id": "202612202130",
+    "scheduled_at": "2026-12-20T21:30:00+09:00",
     "status": "pending"
   }
 ]
