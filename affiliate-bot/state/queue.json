@@ -391,5 +391,25 @@
     "id": "202612210710",
     "scheduled_at": "2026-12-21T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_ask",
+    "ref_id": "m00",
+    "text": "お昼のタロット1枚引き🔮\n\n出たカードは【愚者】\n自由・はじまり・冒険\n\n結果を気にせず、まず一歩。身軽さが味方になります\n\n今日のあなたに当てはまりそうですか？",
+    "has_link": false,
+    "id": "202612211215",
+    "scheduled_at": "2026-12-21T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_list",
+    "ref_id": "t26",
+    "text": "【暦の豆知識】大安と一粒万倍日の違い\n\n① 大安は「六曜」という暦注\n② 一粒万倍日は「選日」という別の暦注\n③ 決まり方が違うので重なる日もある",
+    "has_link": false,
+    "id": "202612211830",
+    "scheduled_at": "2026-12-21T18:30:00+09:00",
+    "status": "pending"
   }
 ]
