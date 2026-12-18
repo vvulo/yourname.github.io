@@ -269,7 +269,7 @@
     "has_link": false,
     "id": "202612180710",
     "scheduled_at": "2026-12-18T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -279,7 +279,7 @@
     "has_link": false,
     "id": "202612181215",
     "scheduled_at": "2026-12-18T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -289,7 +289,7 @@
     "has_link": false,
     "id": "202612181830",
     "scheduled_at": "2026-12-18T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -299,7 +299,7 @@
     "has_link": false,
     "id": "202612182130",
     "scheduled_at": "2026-12-18T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -410,6 +410,16 @@
     "has_link": false,
     "id": "202612211830",
     "scheduled_at": "2026-12-21T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_list",
+    "ref_id": "t40",
+    "text": "【暦の豆知識】和風月名のおさらい\n\n① 1月は睦月・2月は如月・3月は弥生\n② 10月は神無月・11月は霜月\n③ 12月の師走は今もよく使われる",
+    "has_link": false,
+    "id": "202612212130",
+    "scheduled_at": "2026-12-21T21:30:00+09:00",
     "status": "pending"
   }
 ]
