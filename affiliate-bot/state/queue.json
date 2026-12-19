@@ -309,7 +309,7 @@
     "has_link": false,
     "id": "202612190710",
     "scheduled_at": "2026-12-19T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "pick",
@@ -319,7 +319,7 @@
     "has_link": false,
     "id": "202612191215",
     "scheduled_at": "2026-12-19T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -329,7 +329,7 @@
     "has_link": false,
     "id": "202612191830",
     "scheduled_at": "2026-12-19T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "reveal",
@@ -340,7 +340,7 @@
     "pick_id": "202612191215",
     "id": "202612192130",
     "scheduled_at": "2026-12-19T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -440,6 +440,26 @@
     "has_link": false,
     "id": "202612221215",
     "scheduled_at": "2026-12-22T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_list",
+    "ref_id": "t30",
+    "text": "【暦の豆知識】一粒万倍日の決まり方\n\n① 二十四節気で区切った月ごとに決まる\n② その月の決まった十二支の日が該当する\n③ だから月に4〜7回ほどめぐる\n\n開運日カレンダーはプロフのリンクにあります",
+    "has_link": false,
+    "id": "202612221830",
+    "scheduled_at": "2026-12-22T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_short",
+    "ref_id": "t27",
+    "text": "六曜の決まり方は、この3つだけ覚えておけばOK👇\n\n1. 旧暦の月と日の数で決まる\n2. 先勝→友引→先負→仏滅→大安→赤口の順\n3. 旧暦の月が替わると順番がリセットされる\n\n開運日カレンダーはプロフのリンクにあります",
+    "has_link": false,
+    "id": "202612222130",
+    "scheduled_at": "2026-12-22T21:30:00+09:00",
     "status": "pending"
   }
 ]
