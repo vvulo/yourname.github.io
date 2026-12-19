@@ -431,5 +431,15 @@
     "id": "202612220710",
     "scheduled_at": "2026-12-22T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_ask",
+    "ref_id": "m04",
+    "text": "お昼のタロット1枚引き🔮\n\n出たカードは【皇帝】\n安定・責任・実行力\n\n決めて、動く。主導権を握ってよい時です\n\n今日のあなたに当てはまりそうですか？",
+    "has_link": false,
+    "id": "202612221215",
+    "scheduled_at": "2026-12-22T12:15:00+09:00",
+    "status": "pending"
   }
 ]
