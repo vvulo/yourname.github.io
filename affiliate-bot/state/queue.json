@@ -350,7 +350,7 @@
     "has_link": false,
     "id": "202612200710",
     "scheduled_at": "2026-12-20T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -360,7 +360,7 @@
     "has_link": false,
     "id": "202612201215",
     "scheduled_at": "2026-12-20T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "weekly",
@@ -370,7 +370,7 @@
     "has_link": false,
     "id": "202612201830",
     "scheduled_at": "2026-12-20T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -380,7 +380,7 @@
     "has_link": false,
     "id": "202612202130",
     "scheduled_at": "2026-12-20T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -480,6 +480,27 @@
     "has_link": false,
     "id": "202612231215",
     "scheduled_at": "2026-12-23T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "eve",
+    "template_id": "eve_prep",
+    "ref_id": "2026-12-24",
+    "text": "明日は満月✨\n\n月が満ちて実りを受け取るとされる日。\n\n今夜のうちに準備しておくと◎\n✅ この2週間を振り返る\n✅ 感謝を書き出す\n✅ 手放したい習慣を1つ決める",
+    "has_link": false,
+    "id": "202612231830",
+    "scheduled_at": "2026-12-23T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "reveal",
+    "template_id": "rev_ask",
+    "ref_id": "m18+m03+m14",
+    "text": "お昼の3択タロットの答えです🔮\n\nA【月】その不安は想像がふくらんだだけかも。事実を確かめて\nB【女帝】自分を大切に扱うと、周りにも優しくなれます\nC【節制】ほどほどがちょうどいい。ペース配分を見直して\n\nどれを選びましたか？",
+    "has_link": false,
+    "pick_id": "202612231215",
+    "id": "202612232130",
+    "scheduled_at": "2026-12-23T21:30:00+09:00",
     "status": "pending"
   }
 ]
