@@ -471,5 +471,15 @@
     "id": "202612230710",
     "scheduled_at": "2026-12-23T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "pick",
+    "template_id": "pick_abc",
+    "ref_id": "m18+m03+m14",
+    "text": "🔮直感で1つ選んでください\n\nA 🌙\nB ⭐\nC 🌿\n\n選んだ記号をリプで教えてください。\n3枚のカードの答えは今夜21:30に投稿します",
+    "has_link": false,
+    "id": "202612231215",
+    "scheduled_at": "2026-12-23T12:15:00+09:00",
+    "status": "pending"
   }
 ]
