@@ -512,5 +512,25 @@
     "id": "202612240710",
     "scheduled_at": "2026-12-24T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_reply",
+    "ref_id": "m06",
+    "text": "🔮お昼の1枚\n\n【恋人】選択・調和・ときめき\n\n心が動くほうを選んで。直感を信じてよい時\n\nピンと来た人は、ひとことリプで教えてください",
+    "has_link": false,
+    "id": "202612241215",
+    "scheduled_at": "2026-12-24T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_share",
+    "ref_id": "t03",
+    "text": "寅の日の意味のメモ📝\n\n・12日に一度めぐる\n・金運と旅立ちに縁があるとされる\n・財布の使い始めに選ぶ人が多い\n\n気になっている人がいたら教えてあげてください",
+    "has_link": false,
+    "id": "202612241830",
+    "scheduled_at": "2026-12-24T18:30:00+09:00",
+    "status": "pending"
   }
 ]
