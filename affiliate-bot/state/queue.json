@@ -542,5 +542,25 @@
     "id": "202612242130",
     "scheduled_at": "2026-12-24T21:30:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "almanac",
+    "template_id": "alm_memo",
+    "ref_id": "2026-12-25",
+    "text": "🌙12/25(金)の開運メモ\n\n月は蟹座♋（水の星座）\nテーマ：安心できる場所を整える\nおすすめ：部屋の一角だけ片づける\n\n次の注目日は12/27(日)の一粒万倍日",
+    "has_link": false,
+    "id": "202612250710",
+    "scheduled_at": "2026-12-25T07:10:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_msg",
+    "ref_id": "m05",
+    "text": "今日のカードは「法王」🃏\n\n経験者の助言が近道に。素直に聞いてみて\n\n（信頼・学び・助言）\n\n今日のどんな場面に重なりそうですか？",
+    "has_link": false,
+    "id": "202612251215",
+    "scheduled_at": "2026-12-25T12:15:00+09:00",
+    "status": "pending"
   }
 ]
