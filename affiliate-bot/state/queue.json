@@ -511,7 +511,7 @@
     "has_link": false,
     "id": "202612240710",
     "scheduled_at": "2026-12-24T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -521,7 +521,7 @@
     "has_link": false,
     "id": "202612241215",
     "scheduled_at": "2026-12-24T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -531,7 +531,7 @@
     "has_link": false,
     "id": "202612241830",
     "scheduled_at": "2026-12-24T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -541,7 +541,7 @@
     "has_link": false,
     "id": "202612242130",
     "scheduled_at": "2026-12-24T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -652,6 +652,16 @@
     "has_link": false,
     "id": "202612271830",
     "scheduled_at": "2026-12-27T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_question",
+    "ref_id": "t05",
+    "text": "新月の願い事の書き方、知ってますか？\n\n✅ 新月から48時間以内が目安とされる\n✅ 「〜になりました」と完了形で書く\n✅ 欲張らず10個までにしぼる",
+    "has_link": false,
+    "id": "202612272130",
+    "scheduled_at": "2026-12-27T21:30:00+09:00",
     "status": "pending"
   }
 ]
