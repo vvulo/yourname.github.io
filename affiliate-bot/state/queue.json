@@ -551,7 +551,7 @@
     "has_link": false,
     "id": "202612250710",
     "scheduled_at": "2026-12-25T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -561,7 +561,7 @@
     "has_link": false,
     "id": "202612251215",
     "scheduled_at": "2026-12-25T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -571,7 +571,7 @@
     "has_link": false,
     "id": "202612251830",
     "scheduled_at": "2026-12-25T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -581,7 +581,7 @@
     "has_link": false,
     "id": "202612252130",
     "scheduled_at": "2026-12-25T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -692,6 +692,16 @@
     "has_link": false,
     "id": "202612281830",
     "scheduled_at": "2026-12-28T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_share",
+    "ref_id": "t35",
+    "text": "七十二候とはのメモ📝\n\n・二十四節気をさらに3つに分けたもの\n・約5日ごとに移り変わる\n・草花や生き物の様子で季節を表す\n\n気になっている人がいたら教えてあげてください\n\n開運日カレンダーはプロフのリンクにあります",
+    "has_link": false,
+    "id": "202612282130",
+    "scheduled_at": "2026-12-28T21:30:00+09:00",
     "status": "pending"
   }
 ]
