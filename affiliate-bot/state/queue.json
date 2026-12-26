@@ -591,7 +591,7 @@
     "has_link": false,
     "id": "202612260710",
     "scheduled_at": "2026-12-26T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "pick",
@@ -601,7 +601,7 @@
     "has_link": false,
     "id": "202612261215",
     "scheduled_at": "2026-12-26T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "eve",
@@ -611,7 +611,7 @@
     "has_link": false,
     "id": "202612261830",
     "scheduled_at": "2026-12-26T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "reveal",
@@ -622,7 +622,7 @@
     "pick_id": "202612261215",
     "id": "202612262130",
     "scheduled_at": "2026-12-26T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -732,6 +732,16 @@
     "has_link": false,
     "id": "202612291830",
     "scheduled_at": "2026-12-29T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_list",
+    "ref_id": "t64",
+    "text": "【占いの豆知識】数秘術の基本\n\n① 生年月日の数字を1桁になるまで足す\n② 出た数字が自分の「数」とされる\n③ 11や22は特別な数として扱う流派も",
+    "has_link": false,
+    "id": "202612292130",
+    "scheduled_at": "2026-12-29T21:30:00+09:00",
     "status": "pending"
   }
 ]
