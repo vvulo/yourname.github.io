@@ -713,5 +713,25 @@
     "id": "202612290710",
     "scheduled_at": "2026-12-29T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_one",
+    "ref_id": "m19",
+    "text": "🔮今日のタロット1枚\n\n【太陽】\nキーワード：喜び・活力・成功\n\n遠慮なく楽しんで。明るさが人を引き寄せます\n\n今のあなたに重なるところはありますか？",
+    "has_link": false,
+    "id": "202612291215",
+    "scheduled_at": "2026-12-29T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "eve",
+    "template_id": "eve_ask",
+    "ref_id": "2026-12-30",
+    "text": "明日12/30(水)は寅の日。\n\n金運と旅立ちに縁があるとされる日。\n\n・財布の使い始め\n・旅行の予約や出発\n・宝くじの購入\n\n明日、何を始めますか？",
+    "has_link": false,
+    "id": "202612291830",
+    "scheduled_at": "2026-12-29T18:30:00+09:00",
+    "status": "pending"
   }
 ]
