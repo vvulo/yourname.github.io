@@ -632,7 +632,7 @@
     "has_link": false,
     "id": "202612270710",
     "scheduled_at": "2026-12-27T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -642,7 +642,7 @@
     "has_link": false,
     "id": "202612271215",
     "scheduled_at": "2026-12-27T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "weekly",
@@ -652,7 +652,7 @@
     "has_link": false,
     "id": "202612271830",
     "scheduled_at": "2026-12-27T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -662,7 +662,7 @@
     "has_link": false,
     "id": "202612272130",
     "scheduled_at": "2026-12-27T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -772,6 +772,17 @@
     "has_link": false,
     "id": "202612301830",
     "scheduled_at": "2026-12-30T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "reveal",
+    "template_id": "rev_ask",
+    "ref_id": "m12+m10+m11",
+    "text": "お昼の3択タロットの答えです🔮\n\nA【吊るされた男】動けない時は見方を変える時。逆さから眺めてみて\nB【運命の輪】流れが変わる合図。来た誘いには乗ってみて\nC【正義】感情より事実を。落ち着いた判断が吉\n\nどれを選びましたか？",
+    "has_link": false,
+    "pick_id": "202612301215",
+    "id": "202612302130",
+    "scheduled_at": "2026-12-30T21:30:00+09:00",
     "status": "pending"
   }
 ]
