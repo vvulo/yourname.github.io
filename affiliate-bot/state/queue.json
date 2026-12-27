@@ -753,5 +753,25 @@
     "id": "202612300710",
     "scheduled_at": "2026-12-30T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "pick",
+    "template_id": "pick_now",
+    "ref_id": "m12+m10+m11",
+    "text": "お昼の3択タロット🔮\n\n今のあなたへのひとことは？\n\nA 🌙　B ⭐　C 🌿\n\n深く考えずに1つ選んで、リプでどうぞ。\n答え合わせは今夜21:30です",
+    "has_link": false,
+    "id": "202612301215",
+    "scheduled_at": "2026-12-30T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_question",
+    "ref_id": "t13",
+    "text": "六曜の意味、知ってますか？\n\n✅ 大安は万事に吉とされる\n✅ 友引は朝夕が吉とされる\n✅ 仏滅は物事を控えめにする日とされる\n\n開運日カレンダーはプロフのリンクにあります",
+    "has_link": false,
+    "id": "202612301830",
+    "scheduled_at": "2026-12-30T18:30:00+09:00",
+    "status": "pending"
   }
 ]
