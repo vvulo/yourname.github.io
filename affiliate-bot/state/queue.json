@@ -672,7 +672,7 @@
     "has_link": false,
     "id": "202612280710",
     "scheduled_at": "2026-12-28T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -682,7 +682,7 @@
     "has_link": false,
     "id": "202612281215",
     "scheduled_at": "2026-12-28T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -692,7 +692,7 @@
     "has_link": false,
     "id": "202612281830",
     "scheduled_at": "2026-12-28T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -702,7 +702,7 @@
     "has_link": false,
     "id": "202612282130",
     "scheduled_at": "2026-12-28T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -813,6 +813,16 @@
     "has_link": false,
     "id": "202612311830",
     "scheduled_at": "2026-12-31T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_share",
+    "ref_id": "t31",
+    "text": "日にも干支がある話のメモ📝\n\n・十干と十二支の組み合わせは60通り\n・毎日ひとつずつ順番に進む\n・甲子の日や己巳の日はこの干支のこと\n\n気になっている人がいたら教えてあげてください",
+    "has_link": false,
+    "id": "202612312130",
+    "scheduled_at": "2026-12-31T21:30:00+09:00",
     "status": "pending"
   }
 ]
