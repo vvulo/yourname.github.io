@@ -834,5 +834,15 @@
     "id": "202701010710",
     "scheduled_at": "2027-01-01T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_one",
+    "ref_id": "m07",
+    "text": "🔮今日のタロット1枚\n\n【戦車】\nキーワード：前進・行動力・突破\n\n迷いは横に置いて前へ。勢いが道をひらきます\n\n今のあなたに重なるところはありますか？",
+    "has_link": false,
+    "id": "202701011215",
+    "scheduled_at": "2027-01-01T12:15:00+09:00",
+    "status": "pending"
   }
 ]
