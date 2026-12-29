@@ -712,7 +712,7 @@
     "has_link": false,
     "id": "202612290710",
     "scheduled_at": "2026-12-29T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -722,7 +722,7 @@
     "has_link": false,
     "id": "202612291215",
     "scheduled_at": "2026-12-29T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "eve",
@@ -732,7 +732,7 @@
     "has_link": false,
     "id": "202612291830",
     "scheduled_at": "2026-12-29T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -742,7 +742,7 @@
     "has_link": false,
     "id": "202612292130",
     "scheduled_at": "2026-12-29T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -853,6 +853,16 @@
     "has_link": false,
     "id": "202701011830",
     "scheduled_at": "2027-01-01T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_question",
+    "ref_id": "t11",
+    "text": "12星座のエレメント、知ってますか？\n\n✅ 火は牡羊座・獅子座・射手座\n✅ 地は牡牛座・乙女座・山羊座\n✅ 風は双子・天秤・水瓶、水は蟹・蠍・魚",
+    "has_link": false,
+    "id": "202701012130",
+    "scheduled_at": "2027-01-01T21:30:00+09:00",
     "status": "pending"
   }
 ]
