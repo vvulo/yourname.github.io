@@ -915,5 +915,25 @@
     "id": "202701030710",
     "scheduled_at": "2027-01-03T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_reply",
+    "ref_id": "m14",
+    "text": "🔮お昼の1枚\n\n【節制】調和・中庸・回復\n\nほどほどがちょうどいい。ペース配分を見直して\n\nピンと来た人は、ひとことリプで教えてください",
+    "has_link": false,
+    "id": "202701031215",
+    "scheduled_at": "2027-01-03T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "weekly",
+    "template_id": "wk_list",
+    "ref_id": "2027-01-04",
+    "text": "🗓来週の開運日（1/4〜1/10）\n\n1/8(金) 新月\n1/9(土) 一粒万倍日\n\n予定を立てている人にも教えてあげてください\n\n開運日カレンダーはプロフのリンクにあります",
+    "has_link": false,
+    "id": "202701031830",
+    "scheduled_at": "2027-01-03T18:30:00+09:00",
+    "status": "pending"
   }
 ]
