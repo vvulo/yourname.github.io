@@ -793,7 +793,7 @@
     "has_link": false,
     "id": "202612310710",
     "scheduled_at": "2026-12-31T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -803,7 +803,7 @@
     "has_link": false,
     "id": "202612311215",
     "scheduled_at": "2026-12-31T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "monthly",
@@ -813,7 +813,7 @@
     "has_link": false,
     "id": "202612311830",
     "scheduled_at": "2026-12-31T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -823,7 +823,7 @@
     "has_link": false,
     "id": "202612312130",
     "scheduled_at": "2026-12-31T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -934,6 +934,16 @@
     "has_link": false,
     "id": "202701031830",
     "scheduled_at": "2027-01-03T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_list",
+    "ref_id": "t21",
+    "text": "【タロットの豆知識】タロットの「怖いカード」の本当の意味\n\n① 死神は区切りと再生\n② 塔は思い込みのリセット\n③ 悪魔は執着に気づく合図\n\n開運日カレンダーはプロフのリンクにあります",
+    "has_link": false,
+    "id": "202701032130",
+    "scheduled_at": "2027-01-03T21:30:00+09:00",
     "status": "pending"
   }
 ]
