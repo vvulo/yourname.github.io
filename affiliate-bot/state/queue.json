@@ -833,7 +833,7 @@
     "has_link": false,
     "id": "202701010710",
     "scheduled_at": "2027-01-01T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "tarot",
@@ -843,7 +843,7 @@
     "has_link": false,
     "id": "202701011215",
     "scheduled_at": "2027-01-01T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "eve",
@@ -853,7 +853,7 @@
     "has_link": false,
     "id": "202701011830",
     "scheduled_at": "2027-01-01T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -863,7 +863,7 @@
     "has_link": false,
     "id": "202701012130",
     "scheduled_at": "2027-01-01T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -974,6 +974,16 @@
     "has_link": false,
     "id": "202701041830",
     "scheduled_at": "2027-01-04T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_share",
+    "ref_id": "t08",
+    "text": "財布の使い始めの習慣のメモ📝\n\n・最初に多めのお金を入れる人が多い\n・レシートをためない\n・お札の向きをそろえる\n\n気になっている人がいたら教えてあげてください\n\n開運日カレンダーはプロフのリンクにあります",
+    "has_link": false,
+    "id": "202701042130",
+    "scheduled_at": "2027-01-04T21:30:00+09:00",
     "status": "pending"
   }
 ]
