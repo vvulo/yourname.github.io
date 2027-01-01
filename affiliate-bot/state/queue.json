@@ -945,5 +945,15 @@
     "id": "202701032130",
     "scheduled_at": "2027-01-03T21:30:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "almanac",
+    "template_id": "alm_short",
+    "ref_id": "2027-01-04",
+    "text": "1/4(月)の暦\n\n月は射手座♐（火の星座）\n\n今日は視野を広げる日。\nいつもと違う道を歩いてみるのがおすすめ\n\n次の注目日は1/8(金)の新月",
+    "has_link": false,
+    "id": "202701040710",
+    "scheduled_at": "2027-01-04T07:10:00+09:00",
+    "status": "pending"
   }
 ]
