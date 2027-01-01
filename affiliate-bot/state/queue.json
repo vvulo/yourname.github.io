@@ -955,5 +955,25 @@
     "id": "202701040710",
     "scheduled_at": "2027-01-04T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_ask",
+    "ref_id": "m06",
+    "text": "お昼のタロット1枚引き🔮\n\n出たカードは【恋人】\n選択・調和・ときめき\n\n心が動くほうを選んで。直感を信じてよい時\n\n今日のあなたに当てはまりそうですか？",
+    "has_link": false,
+    "id": "202701041215",
+    "scheduled_at": "2027-01-04T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_share",
+    "ref_id": "t02",
+    "text": "天赦日の意味のメモ📝\n\n・暦の上で最上とされる吉日\n・年に5〜6回しかない\n・一粒万倍日と重なる日は特に人気\n\n気になっている人がいたら教えてあげてください",
+    "has_link": false,
+    "id": "202701041830",
+    "scheduled_at": "2027-01-04T18:30:00+09:00",
+    "status": "pending"
   }
 ]
