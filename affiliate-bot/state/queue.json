@@ -995,5 +995,25 @@
     "id": "202701050710",
     "scheduled_at": "2027-01-05T07:10:00+09:00",
     "status": "pending"
+  },
+  {
+    "kind": "tarot",
+    "template_id": "tar_msg",
+    "ref_id": "m03",
+    "text": "今日のカードは「女帝」🃏\n\n自分を大切に扱うと、周りにも優しくなれます\n\n（豊かさ・愛情・実り）\n\n今日のどんな場面に重なりそうですか？",
+    "has_link": false,
+    "id": "202701051215",
+    "scheduled_at": "2027-01-05T12:15:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_share",
+    "ref_id": "t32",
+    "text": "旧暦のしくみのメモ📝\n\n・新月の日を毎月の1日とする\n・1年が約354日で季節とずれる\n・ずれは「閏月」を入れて調整していた\n\n気になっている人がいたら教えてあげてください",
+    "has_link": false,
+    "id": "202701051830",
+    "scheduled_at": "2027-01-05T18:30:00+09:00",
+    "status": "pending"
   }
 ]
