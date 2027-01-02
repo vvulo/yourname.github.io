@@ -873,7 +873,7 @@
     "has_link": false,
     "id": "202701020710",
     "scheduled_at": "2027-01-02T07:10:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "pick",
@@ -883,7 +883,7 @@
     "has_link": false,
     "id": "202701021215",
     "scheduled_at": "2027-01-02T12:15:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "topic",
@@ -893,7 +893,7 @@
     "has_link": false,
     "id": "202701021830",
     "scheduled_at": "2027-01-02T18:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "reveal",
@@ -904,7 +904,7 @@
     "pick_id": "202701021215",
     "id": "202701022130",
     "scheduled_at": "2027-01-02T21:30:00+09:00",
-    "status": "pending"
+    "status": "manual"
   },
   {
     "kind": "almanac",
@@ -1014,6 +1014,16 @@
     "has_link": false,
     "id": "202701051830",
     "scheduled_at": "2027-01-05T18:30:00+09:00",
+    "status": "pending"
+  },
+  {
+    "kind": "topic",
+    "template_id": "v_share",
+    "ref_id": "t63",
+    "text": "九星気学の基本のメモ📝\n\n・一白水星から九紫火星までの9種類\n・生まれ年で決まる\n・年の区切りは立春とされる\n\n気になっている人がいたら教えてあげてください",
+    "has_link": false,
+    "id": "202701052130",
+    "scheduled_at": "2027-01-05T21:30:00+09:00",
     "status": "pending"
   }
 ]
